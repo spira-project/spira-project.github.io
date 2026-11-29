@@ -1,0 +1,9 @@
+/* The ablation table reuses the main results table's layout, groups, and row colors. */
+#ablation-dataset-tabs button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--gradient);
+}
+
+#ablation-table tbody tr:last-child > * {
+  border-bottom: 0;
+}

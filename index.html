@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!-- Adapted from Nerfies (CC BY-SA 4.0), with a custom SPIRA design. See THIRD_PARTY.md. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SPIRA learns how much target-prefix correction to retain for autoregressive 3D medical image translation.">
+  <meta name="theme-color" content="#525bc4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SPIRA | Source or Prefix?">
+  <meta property="og:description" content="Retaining What Helps the Target in Autoregressive 3D Medical Image Translation.">
+  <title>SPIRA | Source or Prefix?</title>
+  <link rel="icon" href="static/images/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="static/vendor/bulma.min.css">
+  <link rel="stylesheet" href="static/css/project.css?v=20261129-hover-title">
+  <link rel="stylesheet" href="static/css/retraction-demo.css?v=20261129-ablation-polish">
+  <link rel="stylesheet" href="static/css/figure-interactive.css?v=20261129-method-panels">
+  <link rel="stylesheet" href="static/css/ablation.css?v=20261129-ablation-polish">
+  <script src="static/js/config.js?v=20261129-figures" defer></script>
+  <script src="static/js/results-data.js" defer></script>
+  <script src="static/js/figure-regions.js?v=20261129-figures" defer></script>
+  <script src="static/js/context-figure-regions.js?v=20261129-figures" defer></script>
+  <script src="static/js/figure-interactive.js?v=20261129-caption-emphasis" defer></script>
+  <script src="static/js/project.js?v=20261129-figures" defer></script>
+  <script src="static/js/navigation.js" defer></script>
+  <script src="static/js/qualitative.js" defer></script>
+  <script src="static/js/retraction-demo.js?v=20261129-ablation-polish" defer></script>
+  <script src="static/js/ablation-data.js?v=20261129-ablation-polish" defer></script>
+  <script src="static/js/ablation.js?v=20261129-ablation-polish" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><div class="nav-inner">
+    <a class="wordmark" href="#top"><span class="brand-symbol" aria-hidden="true"></span>SPIRA</a>
+    <div class="nav-links"><a href="#abstract">Abstract</a><a href="#motivation">Motivation</a><a href="#explore">Explore</a><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Mechanistic Insights</a><a href="#bibtex">BibTeX</a></div>
+    <details class="research-dropdown"><summary>More Research<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary><ul class="research-menu" aria-label="More research project websites">
+      <li><a href="https://meduet.github.io/" target="_blank" rel="noopener noreferrer">MeDUET</a></li>
+      <li><a href="https://copedit.github.io/" target="_blank" rel="noopener noreferrer">CoPeDiT</a></li>
+      <li><a href="https://cardiofad.github.io/" target="_blank" rel="noopener noreferrer">CardioFAD</a></li>
+      <li><a href="https://volumeprobe.github.io/" target="_blank" rel="noopener noreferrer">VolumeProbe</a></li>
+      <li><a href="https://spira-project.github.io/" target="_blank" rel="noopener noreferrer">SPIRA</a></li>
+      <li><a href="https://streamrefine.github.io/" target="_blank" rel="noopener noreferrer">StreamRefine</a></li>
+    </ul></details>
+  </div></nav>
+  <nav class="section-nav" aria-label="Section navigation">
+    <a href="#abstract" aria-label="Abstract"><span class="section-dot" aria-hidden="true"></span><span class="section-tooltip">Abstract</span></a>
+    <a href="#motivation" aria-label="Motivation"><span class="section-dot" aria-hidden="true"></span><span class="section-tooltip">Motivation</span></a>
+    <a href="#explore" aria-label="What do we explore?"><span class="section-dot" aria-hidden="true"></span><span class="section-tooltip">Explore</span></a>
+    <a href="#method" aria-label="Method"><span class="section-dot" aria-hidden="true"></span><span class="section-tooltip">Method</span></a>
+    <a href="#results" aria-label="Results"><span class="section-dot" aria-hidden="true"></span><span class="section-tooltip">Results</span></a>
+    <a href="#analysis" aria-label="Mechanistic Insights"><span class="section-dot" aria-hidden="true"></span><span class="section-tooltip">Mechanistic Insights</span></a>
+    <a href="#bibtex" aria-label="BibTeX"><span class="section-dot" aria-hidden="true"></span><span class="section-tooltip">BibTeX</span></a>
+  </nav>
+  <main id="main">
+    <section class="hero publication-header" id="top" aria-labelledby="paper-title"><div class="hero-body"><div class="container page-width"><div class="columns is-centered"><div class="column has-text-centered">
+      <div class="project-heading"><span class="project-name">SPIRA</span></div>
+      <h1 class="publication-title" id="paper-title"><span class="title-question"><span class="title-source">Source</span> or <span class="title-prefix">Prefix</span>?</span><span class="title-main">Retaining <span class="title-target">What Helps the Target</span></span><span class="title-sub">in Autoregressive 3D Medical Image Translation</span></h1>
+      <div class="publication-authors">
+        <span><a href="https://scholar.google.com/citations?user=w6XeRtAAAAAJ" target="_blank" rel="noopener noreferrer">Junkai Liu</a><sup>1</sup></span>
+        <span><a href="https://scholar.google.com/citations?user=TMRAu_kAAAAJ" target="_blank" rel="noopener noreferrer">Anghong Du</a><sup>1</sup></span>
+        <span><a href="https://openreview.net/profile?id=~Xiyuan_Wang4" target="_blank" rel="noopener noreferrer">Xiyuan Wang</a><sup>2</sup></span>
+        <span><a href="https://scholar.google.com/citations?hl=en&amp;user=gpbEdHEAAAAJ" target="_blank" rel="noopener noreferrer">Le Zhang</a><sup>1</sup></span>
+      </div>
+      <div class="publication-affiliations"><span><sup>1</sup>School of Engineering, University of Birmingham</span><span><sup>2</sup>School of Biological Science and Medical Engineering, Southeast University</span></div>
+      <div class="publication-links" aria-label="Paper resources">
+        <a class="resource-panel" data-resource="paper" role="link" aria-disabled="true" title="Paper link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg><span>Paper</span></a>
+        <a class="resource-panel" data-resource="code" href="https://github.com/JK-Liu7/SPIRA" target="_blank" rel="noopener noreferrer"><svg class="resource-icon-filled" viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg><span>Code</span></a>
+        <a class="resource-panel" data-resource="arxiv" role="link" aria-disabled="true" title="arXiv link coming soon"><span class="arxiv-mark" aria-hidden="true">𝑥</span><span>arXiv</span></a>
+      </div>
+    </div></div></div></div></section>
+
+    <section class="teaser-section"><div class="container page-width">
+      <div class="tldr" aria-label="TL;DR"><p>SPIRA learns <strong class="gradient-text">how much prefix correction to retain</strong>, balancing source anatomy and target context for <strong class="gradient-text">3D medical image translation.</strong></p></div>
+      <figure class="paper-figure"><div class="media-slot teaser-slot" data-image="teaser"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>Teaser</strong><span>Figure to be added</span></div></div><figcaption>Retain useful target context. Retract harmful or unnecessary prefix corrections.</figcaption></figure>
+    </div></section>
+
+    <section class="page-section" id="abstract" aria-labelledby="abstract-title"><div class="container text-width">
+      <div class="section-heading"><span class="eyebrow">The idea</span><h2 id="abstract-title">Abstract</h2></div>
+      <p class="abstract-copy">Translating between 3D medical imaging modalities requires preserving patient anatomy while recovering target-specific properties. A source-conditioned blockwise autoregressive model uses the source as a fixed anatomical anchor and earlier blocks as an evolving target prefix, and the difference between predictions with and without the prefix defines the prefix correction. The balance between source and prefix evidence varies across regions, while the magnitude of a correction’s prediction change (effect) does not necessarily reveal whether it helps the true target (utility). In this work, we propose <strong class="gradient-text">Source-Prefix Influence-aware Residual Autoregression (SPIRA)</strong>, which learns how much of each prefix correction to retain across regions. During training, SPIRA finds the largest removable portion of each correction <strong class="gradient-text">without increasing target loss</strong> at the current prediction states and trains a lightweight gate to reproduce the resulting predictive distribution, thus learning how to balance source and prefix during generation. Extensive experiments across multiple modalities and diverse 3D medical translation tasks demonstrate consistent gains in translation quality. Mechanism analyses show that similar prefix effects can have different utilities <strong class="gradient-text">depending on target alignment</strong>, while SPIRA better matches oracle decisions and achieves larger gains when more prefix correction can be safely retracted.</p>
+    </div></section>
+
+    <section class="page-section tinted-section" id="motivation" aria-labelledby="motivation-title"><div class="container page-width">
+      <div class="section-heading"><span class="eyebrow">Why balance source and prefix?</span><h2 id="motivation-title">Motivation</h2></div>
+      <p class="section-lead">A strong correction is not always a useful correction.</p>
+      <p class="section-description">The source anchors anatomy; the prefix adds target-side context. Their value varies across regions, and a large prediction change can either help or hurt the true target.</p>
+      <figure class="paper-figure"><div class="media-slot" data-image="motivation"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>Source, prefix &amp; the utility–effect gap</strong><span>Motivation figure to be added</span></div></div><figcaption>Prediction change measures effect. Target-loss change reveals utility.</figcaption></figure>
+      <div class="insight"><p><strong>Insight.</strong> Source–prefix balance varies across regions. <b class="gradient-text">A correction’s predictive effect alone cannot determine whether it helps the target.</b></p></div>
+    </div></section>
+
+    <section class="explore-section" id="explore" aria-labelledby="explore-title"><div class="container page-width">
+      <div class="section-heading"><h2 id="explore-title">What do we explore?</h2></div>
+      <p class="explore-intro">How should a 3D autoregressive model balance a fixed anatomical source<br class="desktop-break"> with an evolving target prefix?</p>
+      <div class="explore-grid">
+        <article class="explore-card green"><span class="explore-number">01</span><h3><span class="explore-emoji" aria-hidden="true">⚖️</span>Source–prefix balance</h3><p>How much target context does each region actually need?</p><div class="explore-answer"><span>Aligned source as an anatomical anchor</span><span>Prefix as a controllable correction</span></div></article>
+        <article class="explore-card blue"><span class="explore-number">02</span><h3><span class="explore-emoji" aria-hidden="true">🔎</span>Effect versus utility</h3><p>Why can equally strong corrections help or hurt the target?</p><div class="explore-answer"><span>Target alignment explains the gap</span><span>Useful corrections can be partially retracted</span></div></article>
+        <article class="explore-card purple"><span class="explore-number">03</span><h3><span class="explore-emoji" aria-hidden="true">🧠</span>Learn what to retain</h3><p>Can this distinction improve free-running generation?</p><div class="explore-answer"><span>Distill a target-aware training oracle</span><span>Predict token-wise retraction without GT</span></div></article>
+      </div>
+    </div></section>
+
+    <section class="page-section" id="method" aria-labelledby="method-title"><div class="container page-width">
+      <div class="section-heading"><span class="eyebrow">Source-Prefix Influence-aware Residual Autoregression</span><h2 id="method-title">Method</h2></div>
+      <p class="section-lead">Keep the anchor. Learn the correction.</p>
+      <div class="method-steps" aria-label="Three stages of SPIRA">
+        <article class="method-step method-step-isolate"><header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 13h6v6h-6zM15 5h5M17.5 2.5v5M4 16h6"/></svg><h3 class="step-label">Isolate</h3><span class="method-step-index" aria-hidden="true">01</span></header><p>Use a shared predictor with and without the target prefix.</p></article>
+        <article class="method-step method-step-retract"><header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M4 7v10M20 7v10M17 12H8M11 9l-3 3 3 3"/></svg><h3 class="step-label">Retract</h3><span class="method-step-index" aria-hidden="true">02</span></header><p>Find the largest correction retraction with no increase in local target loss.</p></article>
+        <article class="method-step method-step-distill"><header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/><path d="M8 7h8"/></svg><h3 class="step-label">Distill</h3><span class="method-step-index" aria-hidden="true">03</span></header><p>Train a lightweight gate to match the oracle distribution for GT-free generation.</p></article>
+      </div>
+      <div class="retraction-demo" role="group" aria-labelledby="retraction-demo-title">
+        <div class="retraction-demo-heading"><span class="eyebrow">Try the core idea</span><h3 id="retraction-demo-title">Retain or retract</h3></div>
+        <div class="retraction-demo-grid">
+          <div class="retraction-mechanics">
+            <div class="retraction-equations"><strong><i>z</i>(<i>s</i>) = <i>z</i><sup>S</sup> + <b id="retained-coefficient">0.50</b><i>r</i></strong><span class="retraction-definitions"><span><i>r</i> = <i>z</i><sup>F</sup> − <i>z</i><sup>S</sup></span><span>retained weight = 1 − <i>s</i></span></span></div>
+            <div class="retraction-path">
+              <div class="retraction-endpoints"><span>Source-only logits <b>z<sup>S</sup></b></span><span>Full-prefix logits <b>z<sup>F</sup></b></span></div>
+              <svg viewBox="0 35 600 90" role="img" aria-labelledby="retraction-path-title retraction-path-desc">
+                <title id="retraction-path-title">Retraction along a logit-space path</title><desc id="retraction-path-desc">The source-only endpoint stays fixed. The current prediction moves toward it as s increases.</desc>
+                <line class="retraction-path-base" x1="60" y1="70" x2="540" y2="70"/>
+                <line id="retained-segment" x1="60" y1="70" x2="300" y2="70"/>
+                <line id="retracted-segment" x1="300" y1="70" x2="540" y2="70"/>
+                <circle class="retraction-source-point" cx="60" cy="70" r="8"/>
+                <circle class="retraction-prefix-point" cx="540" cy="70" r="8"/>
+                <circle id="prediction-point" cx="300" cy="70" r="11"/>
+                <text id="prediction-label" x="300" y="111" text-anchor="middle">z(s)</text>
+              </svg>
+            </div>
+            <div class="retraction-control"><div class="retraction-control-heading"><label for="retraction-slider">Retraction strength <i>s</i></label><output id="retraction-value" for="retraction-slider" aria-live="off">0.50</output></div><input id="retraction-slider" type="range" min="0" max="1" step="0.01" value="0.5" aria-describedby="retraction-description" disabled><div class="retraction-scale"><span><b>s = 0</b> · Full prefix</span><span><b>s = 1</b> · Source only</span></div></div>
+            <div class="retraction-stats"><div><span>Correction retained</span><strong id="retained-value">50%</strong><div class="retraction-meter" aria-hidden="true"><span id="retained-meter" style="width:50%"></span></div></div><div><span>Correction retracted</span><strong id="retracted-value">50%</strong><div class="retraction-meter" aria-hidden="true"><span id="retracted-meter" style="width:50%"></span></div></div></div>
+            <p id="retraction-description">Keep half of the prefix correction.</p>
+          </div>
+          <div class="retraction-images">
+            <div class="retraction-image-headings"><span>Source-only</span><span>Output</span><span>Full-prefix</span></div>
+            <div class="retraction-case" data-case="1" role="group" aria-label="Case 1"><div class="retraction-image-grid">
+              <figure class="retraction-image-card"><div class="retraction-image-frame"><img src="static/assets/spira/retraction-source.png" width="334" height="256" loading="lazy" decoding="async" alt="Case 1: source-only brain MRI prediction"></div></figure>
+              <figure class="retraction-image-card retraction-blend-card"><div class="retraction-image-frame" data-retraction-output role="img" aria-label="Case 1: simulated output at s=0.50"><img src="static/assets/spira/retraction-source.png" width="334" height="256" loading="lazy" decoding="async" alt=""><img data-prefix-overlay src="static/assets/spira/retraction-prefix.png" width="334" height="256" loading="lazy" decoding="async" style="opacity:0.5" alt=""></div></figure>
+              <figure class="retraction-image-card"><div class="retraction-image-frame"><img src="static/assets/spira/retraction-prefix.png" width="334" height="256" loading="lazy" decoding="async" alt="Case 1: full-prefix brain MRI prediction"></div></figure>
+            </div></div>
+            <div class="retraction-case" data-case="2" role="group" aria-label="Case 2"><div class="retraction-image-grid">
+              <figure class="retraction-image-card"><div class="retraction-image-frame"><img src="static/assets/spira/retraction-case2-source.png" width="311" height="323" loading="lazy" decoding="async" alt="Case 2: source-only brain MRI prediction"></div></figure>
+              <figure class="retraction-image-card retraction-blend-card"><div class="retraction-image-frame" data-retraction-output role="img" aria-label="Case 2: simulated output at s=0.50"><img src="static/assets/spira/retraction-case2-source.png" width="311" height="323" loading="lazy" decoding="async" alt=""><img data-prefix-overlay src="static/assets/spira/retraction-case2-prefix.png" width="311" height="323" loading="lazy" decoding="async" style="opacity:0.5" alt=""></div></figure>
+              <figure class="retraction-image-card"><div class="retraction-image-frame"><img src="static/assets/spira/retraction-case2-prefix.png" width="311" height="323" loading="lazy" decoding="async" alt="Case 2: full-prefix brain MRI prediction"></div></figure>
+            </div></div>
+            <div class="retraction-case" data-case="3" role="group" aria-label="Case 3"><div class="retraction-image-grid">
+              <figure class="retraction-image-card"><div class="retraction-image-frame"><img src="static/assets/spira/retraction-case3-source.png" width="389" height="432" loading="lazy" decoding="async" alt="Case 3: source-only chest CT prediction"></div></figure>
+              <figure class="retraction-image-card retraction-blend-card"><div class="retraction-image-frame" data-retraction-output role="img" aria-label="Case 3: simulated output at s=0.50"><img src="static/assets/spira/retraction-case3-source.png" width="389" height="432" loading="lazy" decoding="async" alt=""><img data-prefix-overlay src="static/assets/spira/retraction-case3-prefix.png" width="389" height="432" loading="lazy" decoding="async" style="opacity:0.5" alt=""></div></figure>
+              <figure class="retraction-image-card"><div class="retraction-image-frame"><img src="static/assets/spira/retraction-case3-prefix.png" width="389" height="432" loading="lazy" decoding="async" alt="Case 3: full-prefix chest CT prediction"></div></figure>
+            </div></div>
+          </div>
+        </div>
+        <noscript><p class="retraction-note">Enable JavaScript to adjust the slider.</p></noscript>
+      </div>
+      <figure class="paper-figure"><div class="media-slot framework-slot" data-image="framework"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>SPIRA framework</strong><span>Method figure to be added</span></div></div><figcaption>A shared AR predictor, a maximal zero-regret training oracle, and a correction-aware gate.</figcaption></figure>
+      <div class="animation-heading"><div><span class="eyebrow">Interactive walkthrough</span><h3>How SPIRA works</h3></div><a href="static/animation/SPIRA_How_It_Works.html" target="_blank" rel="noopener">Open animation</a></div>
+      <iframe id="method-animation" class="method-animation" src="static/animation/embed.html?v=20261129-deploy" title="How SPIRA works: a five-chapter interactive animation" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+    </div></section>
+
+    <section class="page-section tinted-section results-section" id="results" aria-labelledby="results-title"><div class="container page-width">
+      <div class="section-heading"><span class="eyebrow">Experiments</span><h2 id="results-title">Results</h2></div>
+      <div class="highlights-grid">
+        <article class="highlight">
+          <a class="highlight-details" href="#rq1" aria-label="Details of gains across all translation tasks">Details</a>
+          <h3>Consistent gains</h3><p class="highlight-context">Across all translation tasks</p>
+          <span class="highlight-label">Best on every reported metric</span><strong class="highlight-value">8 <span>tasks</span></strong>
+          <div class="highlight-footer"><span class="highlight-label">Benchmark coverage</span><div class="highlight-result">3 datasets · 4 metrics</div></div>
+        </article>
+        <article class="highlight">
+          <a class="highlight-details" href="#rq1" aria-label="Details of AutoPET translation performance">Details</a>
+          <h3>Stronger translation</h3><p class="highlight-context">AutoPET CT → PET</p>
+          <span class="highlight-label">PSNR · vs best external baseline</span><strong class="highlight-value">+1.59 <span>dB</span></strong>
+          <div class="highlight-footer"><span class="highlight-label">SPIRA</span><div class="highlight-result">28.44 dB PSNR</div></div>
+        </article>
+        <article class="highlight">
+          <a class="highlight-details" href="#rq4" aria-label="Details of free-running generation gains">Details</a>
+          <h3>Lower generation error</h3><p class="highlight-context">Three-task RQ4 analysis</p>
+          <span class="highlight-label">Mean MAE · vs Full-prefix AR</span><strong class="highlight-value">−6.2<span>%</span></strong>
+          <div class="highlight-footer"><span class="highlight-label">Maximal zero-regret<br>oracle gain recovered</span><div class="highlight-result">72.6–75.0%</div></div>
+        </article>
+      </div>
+      <div class="rq-intro"><h3>Four research questions</h3><p>Follow the evidence, from translation quality to mechanism.</p></div>
+      <nav class="rq-nav" aria-label="Research questions">
+        <a href="#rq1"><span class="rq-number">RQ1</span><div><strong><span class="rq-emoji" aria-hidden="true">🎯</span>Effectiveness</strong><p>Does SPIRA improve translation performance?</p></div></a>
+        <a href="#rq2"><span class="rq-number">RQ2</span><div><strong><span class="rq-emoji" aria-hidden="true">🧩</span>Design</strong><p>Are SPIRA’s key design choices necessary for its performance gains?</p></div></a>
+        <a href="#rq3"><span class="rq-number">RQ3</span><div><strong><span class="rq-emoji" aria-hidden="true">🔍</span>Utility–Effect</strong><p>What explains the utility–effect gap?</p></div></a>
+        <a href="#rq4"><span class="rq-number">RQ4</span><div><strong><span class="rq-emoji" aria-hidden="true">🚀</span>Actionability</strong><p>Can SPIRA translate the utility–effect gap into generation gains?</p></div></a>
+      </nav>
+      <article class="experiment-card" id="rq1" aria-labelledby="rq1-title">
+        <div class="experiment-heading"><span class="rq-badge">RQ1</span><div><h3 id="rq1-title">Quantitative results</h3><p>Eight tasks. Three datasets. One consistent improvement.</p></div></div>
+        <div class="table-controls"><div class="filter-row"><span class="filter-label">Dataset</span><div class="pill-group" id="dataset-tabs" role="group" aria-label="Select dataset"></div></div><div class="filter-row"><span class="filter-label">Task</span><div class="pill-group task-pills" id="task-tabs" role="group" aria-label="Select translation task"></div></div></div>
+        <p class="sr-only" id="table-announcement" role="status" aria-live="polite"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Translation results table; scroll horizontally on small screens"><table class="results-table" id="results-table"><caption id="results-caption">Translation performance</caption><thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">FID ↓</th></tr></thead><tbody id="results-body"></tbody><tfoot id="results-foot"></tfoot></table></div>
+        <noscript><p class="no-js-message">Enable JavaScript to explore all eight tasks in Tables 1 and 2.</p></noscript>
+        <div class="insight"><p><strong>Insight.</strong> SPIRA improves on both external baselines and matched Full-prefix AR <b class="gradient-text">across all eight tasks and all four metrics.</b></p></div>
+      </article>
+      <article class="experiment-card qualitative-card" aria-labelledby="qualitative-title">
+        <div class="experiment-heading"><span class="rq-badge">RQ1</span><div><h3 id="qualitative-title">Qualitative comparison</h3><p>Target-specific appearance with lower local residual errors.</p></div></div>
+        <div class="qualitative-viewer">
+          <div class="qualitative-tabs" role="tablist" aria-label="Qualitative comparisons">
+            <button type="button" id="qual-tab-brats-t1" role="tab" aria-selected="true" aria-controls="qual-brats-t1" tabindex="0">BraTS · T1n ↔ T1c</button>
+            <button type="button" id="qual-tab-brats-t2" role="tab" aria-selected="false" aria-controls="qual-brats-t2" tabindex="-1">BraTS · T2w / T2f</button>
+            <button type="button" id="qual-tab-synthrad" role="tab" aria-selected="false" aria-controls="qual-synthrad" tabindex="-1">SynthRAD</button>
+            <button type="button" id="qual-tab-autopet" role="tab" aria-selected="false" aria-controls="qual-autopet" tabindex="-1">AutoPET</button>
+          </div>
+          <div class="qualitative-panel" id="qual-brats-t1" role="tabpanel" aria-labelledby="qual-tab-brats-t1" tabindex="0"><figure class="paper-figure"><div class="media-slot" data-image="qualitativeBratsT1"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>BraTS · T1n → T1c &amp; T1c → T1n</strong><span>Figure 11 to be added</span></div></div><figcaption>T1n → T1c (upper) and T1c → T1n (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
+          <div class="qualitative-panel" id="qual-brats-t2" role="tabpanel" aria-labelledby="qual-tab-brats-t2" tabindex="0" hidden><figure class="paper-figure"><div class="media-slot" data-image="qualitativeBratsT2"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>BraTS · T2w → T2f &amp; T2f → T1c</strong><span>Figure 12 to be added</span></div></div><figcaption>T2w → T2f (upper) and T2f → T1c (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
+          <div class="qualitative-panel" id="qual-synthrad" role="tabpanel" aria-labelledby="qual-tab-synthrad" tabindex="0" hidden><figure class="paper-figure"><div class="media-slot" data-image="qualitativeSynthrad"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>SynthRAD · MRI → CT &amp; CBCT → CT</strong><span>Figure 13 to be added</span></div></div><figcaption>MRI → CT (upper) and CBCT → CT (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
+          <div class="qualitative-panel" id="qual-autopet" role="tabpanel" aria-labelledby="qual-tab-autopet" tabindex="0" hidden><figure class="paper-figure"><div class="media-slot" data-image="qualitativeAutopet"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>AutoPET · CT → PET &amp; PET → CT</strong><span>Figure 14 to be added</span></div></div><figcaption>CT → PET (upper) and PET → CT (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
+        </div>
+        <div class="insight"><p><strong>Insight.</strong> The illustrated cases show <b class="gradient-text">lower local residual errors while maintaining target-specific appearance.</b></p></div>
+      </article>
+    </div></section>
+
+    <section class="page-section analysis-section" id="analysis" aria-labelledby="analysis-title"><div class="container page-width">
+      <div class="section-heading"><span class="eyebrow">Understanding the gains</span><h2 id="analysis-title">Mechanistic Insights</h2></div>
+      <article class="experiment-card" id="rq2" aria-labelledby="rq2-title">
+        <div class="experiment-heading"><span class="rq-badge">RQ2</span><div><h3 id="rq2-title">Which design choices matter?</h3><p>Adaptive correction features and predictive-distribution distillation.</p></div></div>
+        <div class="table-controls ablation-controls"><div class="filter-row"><span class="filter-label">Dataset</span><div class="pill-group" id="ablation-dataset-tabs" role="group" aria-label="Select ablation dataset"><button type="button" aria-controls="ablation-table" aria-pressed="true" disabled>BraTS 2024</button><button type="button" aria-controls="ablation-table" aria-pressed="false" disabled>SynthRAD 2025</button></div></div><div class="filter-row"><span class="filter-label">Task</span><div class="pill-group task-pills" id="ablation-task-tabs" role="group" aria-label="Select ablation task"><button type="button" aria-controls="ablation-table" aria-pressed="true" disabled>T1n → T1c</button></div></div></div>
+        <p class="sr-only" id="ablation-announcement" role="status" aria-live="polite"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Ablation results table; scroll horizontally on small screens"><table class="results-table" id="ablation-table"><caption id="ablation-caption">BraTS 2024 · T1n → T1c</caption><thead><tr><th scope="col">Variant</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">FID ↓</th></tr></thead><tbody id="ablation-body">
+          <tr class="group-row"><th colspan="5" scope="row">Reference Model</th></tr>
+          <tr class="data-row is-striped" data-method="standard"><th scope="row">Standard AR</th><td>22.16</td><td>0.696</td><td>0.137</td><td>42.5</td></tr>
+          <tr class="group-row"><th colspan="5" scope="row">Retraction Strategy</th></tr>
+          <tr class="data-row" data-method="global"><th scope="row">Tuned global scalar s</th><td>22.28</td><td>0.699</td><td>0.133</td><td>42.8</td></tr>
+          <tr class="data-row is-striped" data-method="position"><th scope="row">Position-only gate</th><td>22.45</td><td>0.698</td><td>0.131</td><td>41.0</td></tr>
+          <tr class="data-row" data-method="effect"><th scope="row">Effect-only gate</th><td>22.31</td><td>0.700</td><td>0.131</td><td>40.3</td></tr>
+          <tr class="group-row"><th colspan="5" scope="row">Gate Design</th></tr>
+          <tr class="data-row is-striped" data-method="direct"><th scope="row">Direct s* regression</th><td class="second">22.60</td><td class="second">0.701</td><td class="second">0.129</td><td class="second">39.9</td></tr>
+          <tr class="data-row ours" data-method="spira"><th scope="row">SPIRA<span class="ours-tag">Ours</span></th><td class="best">22.72</td><td class="best">0.705</td><td class="best">0.126</td><td class="best">38.3</td></tr>
+        </tbody></table></div>
+        <noscript><p class="no-js-message">Showing BraTS 2024 T1n → T1c. Enable JavaScript to switch to SynthRAD 2025 MRI → CT.</p></noscript>
+        <div class="insight"><p><strong>Insight.</strong> Joint training or effect alone does not explain the gain. <b class="gradient-text">Correction-aware gating with distribution matching performs best</b> on both ablation tasks.</p></div>
+      </article>
+      <article class="experiment-card" id="rq3" aria-labelledby="rq3-title">
+        <div class="experiment-heading"><span class="rq-badge">RQ3</span><div><h3 id="rq3-title">Same effect. Different utility.</h3><p>Target alignment determines whether to retain, partially retract, or fully retract.</p></div></div>
+        <figure class="paper-figure"><div class="media-slot" data-image="utilityEffect"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>Explaining the utility–effect gap</strong><span>Analysis figure to be added</span></div></div><figcaption>Matched-effect geometry, regret paths, and source-confidence analysis on a frozen predictor under teacher forcing.</figcaption></figure>
+        <div class="insight"><p><strong>Insight.</strong> Target alignment explains different source–prefix balances at similar effects. <b class="gradient-text">Even useful prefix corrections need not be retained in full.</b></p></div>
+      </article>
+      <article class="experiment-card" id="rq4" aria-labelledby="rq4-title">
+        <div class="experiment-heading"><span class="rq-badge">RQ4</span><div><h3 id="rq4-title">From retraction to better generation</h3><p>A learned balance transfers to generated-prefix states.</p></div></div>
+        <figure class="paper-figure"><div class="media-slot" data-image="actionability"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>Selective retraction &amp; generation gains</strong><span>Analysis figure to be added</span></div></div><figcaption>Free-running gains, agreement with oracle predictions, and gains across baseline-actionability deciles.</figcaption></figure>
+        <div class="insight"><p><strong>Insight.</strong> SPIRA better matches oracle decisions and improves generation, with <b class="gradient-text">larger gains when more prefix correction can be safely retracted.</b></p></div>
+      </article>
+      <article class="experiment-card" aria-labelledby="retraction-title">
+        <div class="experiment-heading"><span class="rq-badge">RQ4</span><div><h3 id="retraction-title">Retract where needed. Retain what helps.</h3><p>Two complementary behaviors in local target regions.</p></div></div>
+        <figure class="paper-figure"><div class="media-slot" data-image="retractionCases"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>Selective prefix retraction</strong><span>Retract-dominant &amp; retain-dominant cases to be added</span></div></div><figcaption>Green denotes stronger retention; purple denotes stronger retraction.</figcaption></figure>
+        <div class="insight"><p><strong>Insight.</strong> SPIRA <b class="gradient-text">removes harmful corrections while preserving target-useful context</b>, adapting to local prediction needs.</p></div>
+      </article>
+    </div></section>
+    <section class="page-section bibtex-section" id="bibtex" aria-labelledby="bibtex-title"><div class="container text-width"><div class="bibtex-heading"><h2 id="bibtex-title">BibTeX</h2><button type="button" id="copy-bibtex" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-copy-label>Copy</span></button></div><div class="citation-box"><pre><code id="bibtex-code"></code></pre><p id="bibtex-empty">Citation coming soon.</p></div></div></section>
+  </main>
+  <footer class="footer site-footer"><div class="container text-width"><p>The website template is borrowed from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies website template</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p></div></footer>
+  <dialog id="image-lightbox" class="image-lightbox" aria-label="Expanded figure"><button type="button" class="lightbox-close" aria-label="Close expanded figure">×</button><img alt=""><p></p></dialog>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPIRA · Method animation</title>
+  <link rel="stylesheet" href="../css/how-it-works.css">
+  <style>
+    html, body { margin: 0; padding: 0; background: transparent; min-height: 0; }
+    body { overflow-x: hidden; }
+    .spira-method { padding: 3px; }
+    .method-shell { box-shadow: none; }
+    .method-bottom { font-size: 13px; padding-inline: 4px; }
+    .method-shell.is-expanded, .method-shell:fullscreen { background: white; }
+    @media(max-width:640px) {
+      .method-bottom { padding-inline: 4px; }
+    }
+  </style>
+  <script src="../js/how-it-works.js" defer></script>
+</head>
+<body>
+  <section class="spira-method" id="animation-content" aria-label="How SPIRA works">
+      <div class="method-shell" data-method-player>
+        <nav class="chapters" aria-label="Animation chapters">
+          <button type="button" data-chapter="0" aria-current="step"><span class="chapter-index">01</span><span>Source &amp; prefix</span><span class="chapter-fill"></span></button>
+          <button type="button" data-chapter="1"><span class="chapter-index">02</span><span>Effect ≠ utility</span><span class="chapter-fill"></span></button>
+          <button type="button" data-chapter="2"><span class="chapter-index">03</span><span>Isolate correction</span><span class="chapter-fill"></span></button>
+          <button type="button" data-chapter="3"><span class="chapter-index">04</span><span>Learn to retract</span><span class="chapter-fill"></span></button>
+          <button type="button" data-chapter="4"><span class="chapter-index">05</span><span>Generate with a gate</span><span class="chapter-fill"></span></button>
+        </nav>
+        <div class="animation-stage">
+          <svg id="method-canvas" viewBox="0 0 1120 520" role="img" aria-labelledby="scene-title scene-description" xmlns="http://www.w3.org/2000/svg">
+            <title id="scene-title">Source and prefix</title><desc id="scene-description">The source anchors anatomy and the prefix supplies target-side context.</desc>
+          </svg>
+          <noscript><p class="noscript-message">Enable JavaScript to play the animation. A complete text explanation is available below.</p></noscript>
+        </div>
+        <div class="caption-band"><span class="caption-marker" aria-hidden="true"></span><p data-caption>The source anchors anatomy; the prefix supplies target-side context.</p><span class="phase-label" data-phase>THE IDEA</span></div>
+        <div class="player-controls">
+          <button class="icon-button play-button" type="button" data-play aria-label="Play animation" title="Play / pause (Space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <button class="icon-button replay-button" type="button" data-replay aria-label="Replay animation" title="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5.4A8.5 8.5 0 1 1 3.5 12h2a6.5 6.5 0 1 0 2.3-5L11 10H3V2z"/></svg></button>
+          <label class="sr-only" for="method-progress">Animation timeline in seconds</label><input id="method-progress" class="timeline" type="range" min="0" max="62" step="0.05" value="0" aria-valuetext="0:00 of 1:02">
+          <span class="timecode" data-time aria-hidden="true">0:00 / 1:02</span>
+          <button class="text-button" type="button" data-speed aria-label="Playback speed: 1 times" title="Change playback speed">1×</button>
+          <button class="icon-button loop-button" type="button" data-loop aria-label="Loop animation" aria-pressed="false" title="Loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 1 5 5-5 5V7H7a3 3 0 0 0-3 3H2a5 5 0 0 1 5-5h10V1ZM7 23l-5-5 5-5v4h10a3 3 0 0 0 3-3h2a5 5 0 0 1-5 5H7v4Z"/></svg></button>
+          <button class="icon-button fullscreen-button" type="button" data-fullscreen aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v2H5v5H3V3Zm11 0h7v7h-2V5h-5V3ZM3 14h2v5h5v2H3v-7Zm16 0h2v7h-7v-2h5v-5Z"/></svg></button>
+        </div>
+      </div>
+      <div class="method-bottom"><p>Explore any chapter, or play the full story.</p><p><span class="legend-dot source-dot"></span>Source <span class="legend-dot prefix-dot"></span>Prefix <span class="legend-dot output-dot"></span>Balanced prediction</p></div>
+  </section>
+  <script>
+    // The host must validate event.source === iframe.contentWindow before resizing.
+    (() => {
+      const content = document.getElementById('animation-content');
+      let lastHeight = 0;
+      function reportHeight() {
+        if (document.fullscreenElement || document.querySelector('.method-shell.is-expanded')) return;
+        const height = Math.ceil(content.getBoundingClientRect().height) + 2;
+        if (height !== lastHeight) {
+          lastHeight = height;
+          window.parent.postMessage({ type: 'spira-animation-resize', height }, '*');
+        }
+      }
+      new ResizeObserver(reportHeight).observe(content);
+      window.addEventListener('load', reportHeight);
+      window.addEventListener('resize', reportHeight);
+      document.addEventListener('fullscreenchange', () => requestAnimationFrame(reportHeight));
+      new MutationObserver(() => requestAnimationFrame(reportHeight)).observe(
+        document.querySelector('.method-shell'), { attributes: true, attributeFilter: ['class'] }
+      );
+      reportHeight();
+    })();
+  </script>
+</body>
+</html>
