@@ -11,9 +11,58 @@
     .spira-method { padding: 3px; }
     .method-shell { box-shadow: none; }
     .method-bottom { font-size: 13px; padding-inline: 4px; }
-    .method-shell.is-expanded, .method-shell:fullscreen { background: white; }
-    @media(max-width:640px) {
-      .method-bottom { padding-inline: 4px; }
+    .method-shell.is-expanded, .method-shell:fullscreen { background: var(--paper); }
+
+    /* The host sets the iframe's color-scheme. Leave the three scan assets intact. */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark; background: #090c13;
+        --ink: #eaf0ff; --muted: #b2bfd6; --paper: #141b29; --line: #324057;
+        --source: #74daca; --prefix: #c4a8ff; --output: #8dbcff;
+      }
+      .method-shell, .chapters button + button { border-color: var(--line); }
+      .chapters, .player-controls { background: var(--paper); }
+      .chapters button, .icon-button, .text-button, .timecode, .method-bottom, .phase-label { color: var(--muted); }
+      .chapters button:hover, .chapters button[aria-current], .icon-button:hover, .text-button:hover,
+      .loop-button[aria-pressed=true] { background: #203742; color: var(--source); }
+      .play-button { background: #31646c; color: white; }
+      .caption-band { background: linear-gradient(105deg, #152a31, #19253b, #241f37); border-color: var(--line); }
+      .caption-band p { color: var(--ink); }
+      .timeline::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--source) var(--progress), var(--line) var(--progress)); }
+      .timeline::-moz-range-track { background: var(--line); }
+      .timeline::-moz-range-progress { background: var(--source); }
+      .animation-stage { background: #0e1421; }
+
+      /* The SVG renderer uses presentation attributes for labels, panels and paths. */
+      /* Mask only the plain white margins outside the volume outlines.
+         The final mobile scene has a wider, letterboxed viewport. */
+      #method-canvas image[href*="volume-"] {
+        clip-path: polygon(3.7% 25.8%, 50.6% 4.5%, 96.2% 14.7%, 94% 63.2%, 53.3% 95.5%, 6.6% 77.3%) fill-box;
+      }
+      #method-canvas image[href*="volume-"][width="210"] {
+        clip-path: polygon(9% 25.6%, 50.5% 3.8%, 90.9% 14.3%, 88.9% 63.5%, 52.9% 96%, 11.6% 77.7%) fill-box;
+      }
+      #method-canvas [fill="#2a3b50"] { fill: var(--ink); }
+      #method-canvas [fill="#8190a2"] { fill: var(--muted); }
+      #method-canvas [fill="#3c9b95"] { fill: var(--source); }
+      #method-canvas [fill="#8070c4"] { fill: var(--prefix); }
+      #method-canvas [fill="#4d8bbd"] { fill: var(--output); }
+      #method-canvas [fill="#39977d"] { fill: #7ad9ae; }
+      #method-canvas [fill="#b77d91"] { fill: #ffadc5; }
+      #method-canvas :is(rect, circle):is([fill="#fff"], [fill="#fbfcfe"]) { fill: var(--paper); }
+      #method-canvas rect:is([fill="#f4f6f9"], [fill="#f3f5f8"], [fill="#e5f1ef"]) { fill: #25334b; }
+      #method-canvas rect:is([fill="#edf7f5"], [fill="#eef7f5"], [fill="#edf7f2"], [fill="#edf7f3"], [fill="#f0f8f5"]) { fill: #17373a; }
+      #method-canvas rect:is([fill="#f1eefb"], [fill="#f2effa"], [fill="#f1eef9"], [fill="#f0edfa"]) { fill: #31274a; }
+      #method-canvas rect:is([fill="#faf3f6"], [fill="#faf0f4"]) { fill: #3f2638; }
+      #method-canvas [stroke="#3c9b95"] { stroke: var(--source); }
+      #method-canvas [stroke="#8070c4"] { stroke: var(--prefix); }
+      #method-canvas [stroke="#4d8bbd"] { stroke: var(--output); }
+      #method-canvas :is([stroke="#fff"], [stroke="white"]) { stroke: var(--paper); }
+      #method-canvas :is([stroke="#e1e7ef"], [stroke="#dce3ed"], [stroke="#dce4ed"], [stroke="#e5ebf1"],
+        [stroke="#dbe4ec"], [stroke="#dce5ed"], [stroke="#d9e6e8"], [stroke="#e4e9ef"]) { stroke: #41526c; }
+      #model-gradient stop { stop-color: #24334e; }
+      #model-gradient stop:first-child { stop-color: #1a3d41; }
+      #model-gradient stop:last-child { stop-color: #372e54; }
     }
   </style>
   <script src="../js/how-it-works.js" defer></script>

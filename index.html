@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<!-- Adapted from Nerfies (CC BY-SA 4.0), with a custom SPIRA design. See THIRD_PARTY.md. -->
-<html lang="en">
+<!-- Adapted from Nerfies (CC BY-SA 4.0), with a custom SPIRA design. See static/vendor/THIRD_PARTY.md. -->
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SPIRA learns how much target-prefix correction to retain for autoregressive 3D medical image translation.">
-  <meta name="theme-color" content="#525bc4">
+  <meta name="theme-color" content="#ffffff">
+  <script src="static/js/theme.js"></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="SPIRA | Source or Prefix?">
   <meta property="og:description" content="Retaining What Helps the Target in Autoregressive 3D Medical Image Translation.">
   <title>SPIRA | Source or Prefix?</title>
   <link rel="icon" href="static/images/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="static/vendor/bulma.min.css">
-  <link rel="stylesheet" href="static/css/project.css?v=20261129-hover-title">
+  <link rel="stylesheet" href="static/css/project.css?v=20261216-scans">
   <link rel="stylesheet" href="static/css/retraction-demo.css?v=20261129-ablation-polish">
   <link rel="stylesheet" href="static/css/figure-interactive.css?v=20261129-method-panels">
   <link rel="stylesheet" href="static/css/ablation.css?v=20261129-ablation-polish">
+  <link rel="stylesheet" href="static/css/theme.css?v=20261216-scans">
   <script src="static/js/config.js?v=20261205-publication" defer></script>
   <script src="static/js/results-data.js" defer></script>
   <script src="static/js/figure-regions.js?v=20261129-figures" defer></script>
@@ -33,14 +35,20 @@
   <nav class="site-nav" aria-label="Main navigation"><div class="nav-inner">
     <a class="wordmark" href="#top"><span class="brand-symbol" aria-hidden="true"></span>SPIRA</a>
     <div class="nav-links"><a href="#abstract">Abstract</a><a href="#motivation">Motivation</a><a href="#explore">Explore</a><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Mechanistic Insights</a><a href="#bibtex">BibTeX</a></div>
-    <details class="research-dropdown"><summary>More Research<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary><ul class="research-menu" aria-label="More research project websites">
-      <li><a href="https://meduet.github.io/" target="_blank" rel="noopener noreferrer">MeDUET</a></li>
-      <li><a href="https://copedit.github.io/" target="_blank" rel="noopener noreferrer">CoPeDiT</a></li>
-      <li><a href="https://cardiofad.github.io/" target="_blank" rel="noopener noreferrer">CardioFAD</a></li>
-      <li><a href="https://volumeprobe.github.io/" target="_blank" rel="noopener noreferrer">VolumeProbe</a></li>
-      <li><a href="https://spira-project.github.io/" target="_blank" rel="noopener noreferrer">SPIRA</a></li>
-      <li><a href="https://streamrefine.github.io/" target="_blank" rel="noopener noreferrer">StreamRefine</a></li>
-    </ul></details>
+    <div class="nav-actions">
+      <details class="research-dropdown"><summary>More Research<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary><ul class="research-menu" aria-label="More research project websites">
+        <li><a href="https://meduet.github.io/" target="_blank" rel="noopener noreferrer">MeDUET</a></li>
+        <li><a href="https://copedit.github.io/" target="_blank" rel="noopener noreferrer">CoPeDiT</a></li>
+        <li><a href="https://cardiofad.github.io/" target="_blank" rel="noopener noreferrer">CardioFAD</a></li>
+        <li><a href="https://volumeprobe.github.io/" target="_blank" rel="noopener noreferrer">VolumeProbe</a></li>
+        <li><a href="https://spira-project.github.io/" target="_blank" rel="noopener noreferrer">SPIRA</a></li>
+        <li><a href="https://streamrefine.github.io/" target="_blank" rel="noopener noreferrer">StreamRefine</a></li>
+      </ul></details>
+      <button type="button" id="theme-toggle" aria-label="Switch to dark mode" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.1A9 9 0 0 1 9 3.4a9 9 0 1 0 11.4 11.7Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2m16.6 0h2.2M4.6 4.6l1.5 1.5m11.8 11.8 1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></svg>
+      </button>
+    </div>
   </div></nav>
   <nav class="section-nav" aria-label="Section navigation">
     <a href="#abstract" aria-label="Abstract"><span class="section-dot" aria-hidden="true"></span><span class="section-tooltip">Abstract</span></a>
@@ -52,11 +60,24 @@
     <a href="#bibtex" aria-label="BibTeX"><span class="section-dot" aria-hidden="true"></span><span class="section-tooltip">BibTeX</span></a>
   </nav>
   <main id="main">
-    <section class="hero publication-header" id="top" aria-labelledby="paper-title"><div class="hero-body"><div class="container page-width"><div class="columns is-centered"><div class="column has-text-centered">
+    <section class="hero publication-header" id="top" aria-labelledby="paper-title">
+      <div class="scan-field" aria-hidden="true">
+        <div class="scan-stack scan-source">
+          <div class="scan scan-top" data-label="CT"><img src="static/images/scans/ct-coronal.webp" alt=""></div>
+          <div class="scan scan-bottom" data-label="PET"><img src="static/images/scans/pet-axial.webp" alt=""></div>
+          <div class="scan scan-main" data-label="MRI"><img src="static/assets/spira/axial-target.webp" alt=""></div>
+        </div>
+        <div class="scan-stack scan-target">
+          <div class="scan scan-top" data-label="MRI"><img src="static/images/scans/mri-axial.webp" alt=""></div>
+          <div class="scan scan-bottom" data-label="PET"><img src="static/images/scans/pet-projection.webp" alt=""></div>
+          <div class="scan scan-main" data-label="CT"><img src="static/images/scans/ct-axial.webp" alt=""></div>
+        </div>
+      </div>
+      <div class="hero-body"><div class="container page-width"><div class="columns is-centered"><div class="column has-text-centered">
       <div class="project-heading"><span class="project-name">SPIRA</span></div>
       <h1 class="publication-title" id="paper-title"><span class="title-question"><span class="title-source">Source</span> or <span class="title-prefix">Prefix</span>?</span><span class="title-main">Retaining <span class="title-target">What Helps the Target</span></span><span class="title-sub">in Autoregressive 3D Medical Image Translation</span></h1>
       <div class="publication-authors">
-        <span><a href="https://scholar.google.com/citations?user=w6XeRtAAAAAJ" target="_blank" rel="noopener noreferrer">Junkai Liu</a><sup>1</sup></span>
+        <span><a href="https://junkailiu7.github.io/" target="_blank" rel="noopener noreferrer">Junkai Liu</a><sup>1</sup></span>
         <span><a href="https://scholar.google.com/citations?user=TMRAu_kAAAAJ" target="_blank" rel="noopener noreferrer">Anghong Du</a><sup>1</sup></span>
         <span><a href="https://openreview.net/profile?id=~Xiyuan_Wang4" target="_blank" rel="noopener noreferrer">Xiyuan Wang</a><sup>2</sup></span>
         <span><a href="https://scholar.google.com/citations?hl=en&amp;user=gpbEdHEAAAAJ" target="_blank" rel="noopener noreferrer">Le Zhang</a><sup>1</sup></span>
@@ -150,7 +171,7 @@
       </div>
       <figure class="paper-figure"><div class="media-slot framework-slot" data-image="framework"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>SPIRA framework</strong><span>Method figure to be added</span></div></div><figcaption>A shared AR predictor, a maximal zero-regret training oracle, and a correction-aware gate.</figcaption></figure>
       <div class="animation-heading"><div><span class="eyebrow">Interactive walkthrough</span><h3>How SPIRA works</h3></div><a href="static/animation/SPIRA_How_It_Works.html" target="_blank" rel="noopener">Open animation</a></div>
-      <iframe id="method-animation" class="method-animation" src="static/animation/embed.html?v=20261129-deploy" title="How SPIRA works: a five-chapter interactive animation" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+      <iframe id="method-animation" class="method-animation" src="static/animation/embed.html?v=20261216" title="How SPIRA works: a five-chapter interactive animation" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
     </div></section>
 
     <section class="page-section tinted-section results-section" id="results" aria-labelledby="results-title"><div class="container page-width">
@@ -251,7 +272,10 @@
   year={2026}
 }</code></pre><p id="bibtex-empty" hidden>Citation coming soon.</p></div></div></section>
   </main>
-  <footer class="footer site-footer"><div class="container text-width"><p>The website template is borrowed from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies website template</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p></div></footer>
+  <footer class="footer site-footer"><div class="container text-width">
+    <p>Adapted from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
+    <p>Header images from SPIRA, <a href="https://doi.org/10.5281/zenodo.14918213">SynthRAD2025</a> and <a href="https://doi.org/10.7937/gkr0-xv29">FDG-PET-CT-Lesions</a>. <a href="https://github.com/spira-project/spira-project.github.io/blob/main/static/vendor/THIRD_PARTY.md">Image credits and licenses</a></p>
+  </div></footer>
   <dialog id="image-lightbox" class="image-lightbox" aria-label="Expanded figure"><button type="button" class="lightbox-close" aria-label="Close expanded figure">×</button><img alt=""><p></p></dialog>
 </body>
 </html>
