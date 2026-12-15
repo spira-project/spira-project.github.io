@@ -26,6 +26,10 @@
     .research-dropdown summary {
       background:var(--tint); border-color:var(--line); color:var(--ink);
     }
+    .research-menu {
+      --menu-wash:var(--tint); --menu-rule:#29364e;
+      box-shadow:0 20px 60px #02050d80,0 3px 12px #02050d33;
+    }
     .section-tooltip,.skip-link { background:var(--panel); border-color:var(--line); color:var(--ink); }
     .tinted-section,.explore-section,.site-footer { border-color:var(--line); }
     .section-dot { background:#53617b; border-color:#65738c; }

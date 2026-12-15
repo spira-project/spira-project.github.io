@@ -13,11 +13,11 @@
   <title>SPIRA | Source or Prefix?</title>
   <link rel="icon" href="static/images/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="static/vendor/bulma.min.css">
-  <link rel="stylesheet" href="static/css/project.css?v=20261216-research">
+  <link rel="stylesheet" href="static/css/project.css?v=20261216-flow">
   <link rel="stylesheet" href="static/css/retraction-demo.css?v=20261129-ablation-polish">
   <link rel="stylesheet" href="static/css/figure-interactive.css?v=20261129-method-panels">
   <link rel="stylesheet" href="static/css/ablation.css?v=20261129-ablation-polish">
-  <link rel="stylesheet" href="static/css/theme.css?v=20261216-research">
+  <link rel="stylesheet" href="static/css/theme.css?v=20261216-flow">
   <script src="static/js/config.js?v=20261205-publication" defer></script>
   <script src="static/js/results-data.js" defer></script>
   <script src="static/js/figure-regions.js?v=20261129-figures" defer></script>
@@ -51,26 +51,32 @@
           </div>
           <ul aria-labelledby="research-title">
             <li><a href="https://meduet.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/meduet.svg" width="34" height="34" alt="">
               <strong>MeDUET</strong><span class="work-venue">arXiv 2026</span>
               <span class="work-description">One model separates anatomy from appearance to synthesize and analyze 3D medical images.</span>
             </a></li>
             <li><a href="https://copedit.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/copedit.svg" width="34" height="34" alt="">
               <strong>CoPeDiT</strong><span class="work-venue">TMLR 2026</span>
               <span class="work-description">A diffusion transformer reconstructs missing MRI modalities and slices.</span>
             </a></li>
             <li><a href="https://cardiofad.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/cardiofad.svg" width="34" height="34" alt="">
               <strong>CardioFAD</strong><span class="work-venue">NeurIPS 2026</span>
               <span class="work-description">Keyframe diffusion turns a single cardiac scan into a sequence showing the heart in motion.</span>
             </a></li>
             <li><a href="https://volumeprobe.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/volumeprobe.svg" width="34" height="34" alt="">
               <strong>VolumeProbe</strong><span class="work-venue">NeurIPS 2026</span>
               <span class="work-description">VolumeProbe selects diverse, informative regions of 3D scans for self-supervised learning.</span>
             </a></li>
             <li><a href="#top" aria-current="page">
+              <img class="work-icon" src="static/images/favicon.svg?v=2" width="34" height="34" alt="">
               <strong>SPIRA</strong><span class="work-venue">arXiv 2026</span>
               <span class="work-description">SPIRA learns how much context to retain from earlier predictions during 3D image translation.</span>
             </a></li>
             <li><a href="https://github.com/JK-Liu7/StreamRefine" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/streamrefine.svg" width="34" height="34" alt="">
               <strong>StreamRefine</strong><span class="work-venue">Preprint 2026</span>
               <span class="work-description">StreamRefine learns when another refinement step will improve a translated 3D scan.</span>
             </a></li>
@@ -115,20 +121,27 @@
               <stop offset=".5" stop-color="var(--flow-blue)"/>
               <stop offset="1" stop-color="var(--flow-violet)"/>
             </linearGradient>
-            <path id="flow-upper" pathLength="1000" d="M0 36 C92 36 120 -74 207 -74 S306 7 392 7 C452 7 469 -6 520 -6 S604 11 661 -6 C706 -20 735 -63 800 -63 C892 -63 910 32 1000 32"/>
-            <path id="flow-lower" pathLength="1000" d="M0 -24 C68 -24 120 24 186 24 C263 24 291 -8 383 -8 S480 7 550 7 C611 7 630 -6 670 2 S756 24 814 24 S932 -25 1000 -25"/>
+            <linearGradient id="flow-reverse" href="#flow-ink" gradientTransform="translate(1000 0) scale(-1 1)"/>
+            <path id="flow-path" pathLength="1000" d="M0 28 C81 28 99 -61 191 -61 S301 -8 384 -8 C437 -8 463 -5 500 0 S563 8 616 8 C699 8 722 -33 809 -33 S919 28 1000 28"/>
+            <g id="flow-trails">
+              <use href="#flow-path" opacity=".45"/>
+              <use href="#flow-path" transform="translate(0 2) scale(1 .87)" opacity=".24"/>
+              <use href="#flow-path" transform="translate(0 4) scale(1 .74)" opacity=".14"/>
+            </g>
           </defs>
           <g class="flow-strand">
-            <use href="#flow-upper"/><use href="#flow-upper" transform="scale(1 .86)"/>
-            <use href="#flow-upper" transform="scale(1 .7)"/><use href="#flow-upper" transform="scale(1 .52)"/>
-            <use class="flow-pulse" href="#flow-upper"/>
-            <use class="flow-spark" href="#flow-upper"/>
+            <use href="#flow-trails"/>
+            <use class="flow-pulse" href="#flow-path"/>
+            <use class="flow-halo" href="#flow-path"/>
+            <use class="flow-spark" href="#flow-path"/>
           </g>
-          <g class="flow-strand flow-return">
-            <use href="#flow-lower"/><use href="#flow-lower" transform="scale(1 .78)"/>
-            <use href="#flow-lower" transform="scale(1 .54)"/>
-            <use class="flow-pulse" href="#flow-lower"/>
-            <use class="flow-spark" href="#flow-lower"/>
+          <g transform="translate(1000 0) scale(-1 1)" stroke="url(#flow-reverse)">
+            <g class="flow-strand flow-return">
+              <use href="#flow-trails"/>
+              <use class="flow-pulse" href="#flow-path"/>
+              <use class="flow-halo" href="#flow-path"/>
+              <use class="flow-spark" href="#flow-path"/>
+            </g>
           </g>
         </svg>
         <span class="project-name">SPIRA</span>
