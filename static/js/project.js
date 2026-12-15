@@ -1,5 +1,16 @@
 (() => {
   'use strict';
+  // Count one badge load per visit to the published page, never on local previews.
+  const badge = document.querySelector('.visitor-count img');
+  if (badge) {
+    const url = new URL(badge.dataset.src);
+    if (location.hostname !== 'spira-project.github.io' || !/^\/(index\.html)?$/.test(location.pathname)) {
+      url.searchParams.set('query_only', 'true');
+    }
+    badge.addEventListener('load', () => { badge.hidden = false; }, { once: true });
+    badge.src = url.href;
+  }
+
   const config = window.SPIRA_CONFIG || {};
   document.querySelectorAll('[data-resource]').forEach(link => {
     const url = config.resources?.[link.dataset.resource];

@@ -20,14 +20,14 @@
 
     .site-nav,.section-nav { background:#090c13f2; border-color:var(--line); }
     .wordmark,.nav-links a:hover,.nav-links a.active { color:var(--ink); }
-    .nav-links a,.research-menu a { color:var(--muted); }
+    .nav-links a { color:var(--muted); }
     .nav-links a:hover,.research-dropdown[open] summary { background:var(--soft); }
     .nav-links a.active,.tldr { background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--gradient) border-box; }
-    .research-dropdown summary,.research-menu a:is(:hover,:focus-visible) {
+    .research-dropdown summary {
       background:var(--tint); border-color:var(--line); color:var(--ink);
     }
-    .research-menu,.section-tooltip,.skip-link { background:var(--panel); border-color:var(--line); color:var(--ink); }
-    .research-menu li+li,.tinted-section,.explore-section,.site-footer { border-color:var(--line); }
+    .section-tooltip,.skip-link { background:var(--panel); border-color:var(--line); color:var(--ink); }
+    .tinted-section,.explore-section,.site-footer { border-color:var(--line); }
     .section-dot { background:#53617b; border-color:#65738c; }
     .section-nav a.active .section-dot { box-shadow:0 0 0 5px #809ef42b; }
 
@@ -35,12 +35,13 @@
       --wash-left:#0a3038; --wash-center:#122147; --wash-right:#251d48; --dots:#90cbff33;
       --scan-opacity:.68; --scan-faint:.4; --plate:#0c172b;
     }
+    .scan-flow { --flow-green:#55e4cc; --flow-blue:#8abbff; --flow-violet:#bea1ff; }
     .scan-source { --film:#16414d; --edge:#63dacd; --trace:#6df4d6; }
     .scan-target { --film:#262e55; --edge:#9ba5ff; --trace:#c2abff; }
     .title-source { background-image:linear-gradient(100deg,#6de1bf,#85baff); }
     .title-prefix { background-image:linear-gradient(100deg,#85baff,#b293ff); }
     .title-target,.section-lead { color:#b0bcff; }
-    .publication-authors a,.animation-heading>a,.site-footer a:not(.footer-brand) { color:var(--blue); }
+    .publication-authors a,.animation-heading>a,.site-footer p a { color:var(--blue); }
     .publication-authors sup,.publication-affiliations,.abstract-copy,.section-description,.eyebrow,
     .explore-intro,.explore-card>p,.paper-figure figcaption,.site-footer p { color:var(--muted); }
     .resource-panel,#copy-bibtex,.analysis-action { background:var(--action); }

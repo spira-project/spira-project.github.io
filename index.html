@@ -13,18 +13,18 @@
   <title>SPIRA | Source or Prefix?</title>
   <link rel="icon" href="static/images/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="static/vendor/bulma.min.css">
-  <link rel="stylesheet" href="static/css/project.css?v=20261216-motion">
+  <link rel="stylesheet" href="static/css/project.css?v=20261216-research">
   <link rel="stylesheet" href="static/css/retraction-demo.css?v=20261129-ablation-polish">
   <link rel="stylesheet" href="static/css/figure-interactive.css?v=20261129-method-panels">
   <link rel="stylesheet" href="static/css/ablation.css?v=20261129-ablation-polish">
-  <link rel="stylesheet" href="static/css/theme.css?v=20261216-motion">
+  <link rel="stylesheet" href="static/css/theme.css?v=20261216-research">
   <script src="static/js/config.js?v=20261205-publication" defer></script>
   <script src="static/js/results-data.js" defer></script>
   <script src="static/js/figure-regions.js?v=20261129-figures" defer></script>
   <script src="static/js/context-figure-regions.js?v=20261129-figures" defer></script>
   <script src="static/js/figure-interactive.js?v=20261129-caption-emphasis" defer></script>
-  <script src="static/js/project.js?v=20261129-figures" defer></script>
-  <script src="static/js/navigation.js" defer></script>
+  <script src="static/js/project.js?v=20261216-visitors" defer></script>
+  <script src="static/js/navigation.js?v=20261216-research" defer></script>
   <script src="static/js/qualitative.js" defer></script>
   <script src="static/js/retraction-demo.js?v=20261129-ablation-polish" defer></script>
   <script src="static/js/ablation-data.js?v=20261129-ablation-polish" defer></script>
@@ -36,14 +36,47 @@
     <a class="wordmark" href="#top"><span class="brand-symbol" aria-hidden="true"></span>SPIRA</a>
     <div class="nav-links"><a href="#abstract">Abstract</a><a href="#motivation">Motivation</a><a href="#explore">Explore</a><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Mechanistic Insights</a><a href="#bibtex">BibTeX</a></div>
     <div class="nav-actions">
-      <details class="research-dropdown"><summary>More Research<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary><ul class="research-menu" aria-label="More research project websites">
-        <li><a href="https://meduet.github.io/" target="_blank" rel="noopener noreferrer">MeDUET</a></li>
-        <li><a href="https://copedit.github.io/" target="_blank" rel="noopener noreferrer">CoPeDiT</a></li>
-        <li><a href="https://cardiofad.github.io/" target="_blank" rel="noopener noreferrer">CardioFAD</a></li>
-        <li><a href="https://volumeprobe.github.io/" target="_blank" rel="noopener noreferrer">VolumeProbe</a></li>
-        <li><a href="https://spira-project.github.io/" target="_blank" rel="noopener noreferrer">SPIRA</a></li>
-        <li><a href="https://streamrefine.github.io/" target="_blank" rel="noopener noreferrer">StreamRefine</a></li>
-      </ul></details>
+      <details class="research-dropdown">
+        <summary>
+          <svg class="flask" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-6 9a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2l-6-9V3M7 15h10"/></svg>
+          More Research
+          <svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+        </summary>
+        <div class="research-menu">
+          <div class="research-header">
+            <strong id="research-title">Research Projects</strong>
+            <button type="button" class="research-close" aria-label="Close More Research">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+            </button>
+          </div>
+          <ul aria-labelledby="research-title">
+            <li><a href="https://meduet.github.io/" target="_blank" rel="noopener noreferrer">
+              <strong>MeDUET</strong><span class="work-venue">arXiv 2026</span>
+              <span class="work-description">One model separates anatomy from appearance to synthesize and analyze 3D medical images.</span>
+            </a></li>
+            <li><a href="https://copedit.github.io/" target="_blank" rel="noopener noreferrer">
+              <strong>CoPeDiT</strong><span class="work-venue">TMLR 2026</span>
+              <span class="work-description">A diffusion transformer reconstructs missing MRI modalities and slices.</span>
+            </a></li>
+            <li><a href="https://cardiofad.github.io/" target="_blank" rel="noopener noreferrer">
+              <strong>CardioFAD</strong><span class="work-venue">NeurIPS 2026</span>
+              <span class="work-description">Keyframe diffusion turns a single cardiac scan into a sequence showing the heart in motion.</span>
+            </a></li>
+            <li><a href="https://volumeprobe.github.io/" target="_blank" rel="noopener noreferrer">
+              <strong>VolumeProbe</strong><span class="work-venue">NeurIPS 2026</span>
+              <span class="work-description">VolumeProbe selects diverse, informative regions of 3D scans for self-supervised learning.</span>
+            </a></li>
+            <li><a href="#top" aria-current="page">
+              <strong>SPIRA</strong><span class="work-venue">arXiv 2026</span>
+              <span class="work-description">SPIRA learns how much context to retain from earlier predictions during 3D image translation.</span>
+            </a></li>
+            <li><a href="https://github.com/JK-Liu7/StreamRefine" target="_blank" rel="noopener noreferrer">
+              <strong>StreamRefine</strong><span class="work-venue">Preprint 2026</span>
+              <span class="work-description">StreamRefine learns when another refinement step will improve a translated 3D scan.</span>
+            </a></li>
+          </ul>
+        </div>
+      </details>
       <button type="button" id="theme-toggle" aria-label="Switch to dark mode" hidden>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.1A9 9 0 0 1 9 3.4a9 9 0 1 0 11.4 11.7Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2m16.6 0h2.2M4.6 4.6l1.5 1.5m11.8 11.8 1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></svg>
@@ -74,7 +107,32 @@
         </div>
       </div>
       <div class="hero-body"><div class="container page-width"><div class="columns is-centered"><div class="column has-text-centered">
-      <div class="project-heading"><span class="project-name">SPIRA</span></div>
+      <div class="project-heading">
+        <svg class="scan-flow" viewBox="0 -100 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="flow-ink" gradientUnits="userSpaceOnUse" x2="1000">
+              <stop stop-color="var(--flow-green)"/>
+              <stop offset=".5" stop-color="var(--flow-blue)"/>
+              <stop offset="1" stop-color="var(--flow-violet)"/>
+            </linearGradient>
+            <path id="flow-upper" pathLength="1000" d="M0 36 C92 36 120 -74 207 -74 S306 7 392 7 C452 7 469 -6 520 -6 S604 11 661 -6 C706 -20 735 -63 800 -63 C892 -63 910 32 1000 32"/>
+            <path id="flow-lower" pathLength="1000" d="M0 -24 C68 -24 120 24 186 24 C263 24 291 -8 383 -8 S480 7 550 7 C611 7 630 -6 670 2 S756 24 814 24 S932 -25 1000 -25"/>
+          </defs>
+          <g class="flow-strand">
+            <use href="#flow-upper"/><use href="#flow-upper" transform="scale(1 .86)"/>
+            <use href="#flow-upper" transform="scale(1 .7)"/><use href="#flow-upper" transform="scale(1 .52)"/>
+            <use class="flow-pulse" href="#flow-upper"/>
+            <use class="flow-spark" href="#flow-upper"/>
+          </g>
+          <g class="flow-strand flow-return">
+            <use href="#flow-lower"/><use href="#flow-lower" transform="scale(1 .78)"/>
+            <use href="#flow-lower" transform="scale(1 .54)"/>
+            <use class="flow-pulse" href="#flow-lower"/>
+            <use class="flow-spark" href="#flow-lower"/>
+          </g>
+        </svg>
+        <span class="project-name">SPIRA</span>
+      </div>
       <h1 class="publication-title" id="paper-title"><span class="title-question"><span class="title-source">Source</span> or <span class="title-prefix">Prefix</span>?</span><span class="title-main">Retaining <span class="title-target">What Helps the Target</span></span><span class="title-sub">in Autoregressive 3D Medical Image Translation</span></h1>
       <div class="publication-authors">
         <span><a href="https://junkailiu7.github.io/" target="_blank" rel="noopener noreferrer">Junkai Liu</a><sup>1</sup></span>
@@ -275,6 +333,11 @@
   <footer class="footer site-footer"><div class="container text-width">
     <p>Adapted from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
     <p>Header images from SPIRA, <a href="https://doi.org/10.5281/zenodo.14918213">SynthRAD2025</a> and <a href="https://doi.org/10.7937/gkr0-xv29">FDG-PET-CT-Lesions</a>. <a href="https://github.com/spira-project/spira-project.github.io/blob/main/static/vendor/THIRD_PARTY.md">Image credits and licenses</a></p>
+    <a class="visitor-count" href="https://laobi.icu/" target="_blank" rel="noopener noreferrer" title="About this page view counter">
+      <img hidden referrerpolicy="no-referrer" alt="SPIRA visitor count" data-src="https://visitor-badge.laobi.icu/badge?page_id=spira-project.github.io.project-page&amp;left_text=visitors&amp;left_color=%23595559&amp;right_color=%231f63a3">
+      <span class="visitor-fallback">Visitors</span>
+      <span>SPIRA project page only</span>
+    </a>
   </div></footer>
   <dialog id="image-lightbox" class="image-lightbox" aria-label="Expanded figure"><button type="button" class="lightbox-close" aria-label="Close expanded figure">×</button><img alt=""><p></p></dialog>
 </body>

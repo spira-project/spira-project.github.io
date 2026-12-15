@@ -68,6 +68,15 @@
     scheduleUpdate();
 
     const dropdowns = [...document.querySelectorAll('details.research-dropdown, .research-dropdown details')];
+    for (const dropdown of dropdowns) {
+      dropdown.querySelector('.research-close')?.addEventListener('click', () => {
+        dropdown.open = false;
+        dropdown.querySelector('summary').focus({ preventScroll: true });
+      });
+      dropdown.addEventListener('focusout', event => {
+        if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) dropdown.open = false;
+      });
+    }
     document.addEventListener('click', event => {
       if (!(event.target instanceof Node)) return;
       for (const dropdown of dropdowns) {
