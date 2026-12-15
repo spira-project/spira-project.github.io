@@ -98,7 +98,7 @@
     .analysis-readout { border-color:var(--line); }
     .analysis-readout-title { color:var(--blue); }
     .analysis-readout-detail,.image-lightbox p { color:var(--muted); }
-    .experiment-card,.qualitative-viewer,.table-controls,.citation-box,.results-table caption {
+    .experiment-card,.qualitative-viewer,.table-controls,.results-table caption {
       background:var(--panel); border-color:var(--line); color:var(--muted);
     }
     .qualitative-tabs,.table-controls,.results-table caption { background:#101623; border-color:var(--line); }
@@ -131,6 +131,11 @@
     .results-table .group-row th { color:#b3c8e7; border-color:var(--line); }
     .results-table .data-row th,.results-table .data-row td,.results-table .data-row.ours td:last-child { border-color:var(--line); }
     .results-table .second { text-decoration-color:#adbee3; }
-    .citation-box pre { color:#cad7ed; }
+    .citation-box {
+      --citation-bg:#171e2b;
+      --citation-highlight:#1d2a40;
+      --citation-shadow:0 12px 30px #04070f66,0 0 0 3px #91b8ff22;
+      color:#c2cfe4;
+    }
   }
 }
