@@ -1,12 +1,17 @@
-(() => {
+(function startAtlas() {
   'use strict';
 
+  // Geometry loads independently so the rest of the page stays usable on slow connections.
+  if (!window.SPIRA_GEOMETRY) {
+    document.getElementById('atlas-data').addEventListener('load', startAtlas, { once: true });
+    return;
+  }
   const hero = document.querySelector('.publication-header');
   const canvas = hero.querySelector('.atlas-canvas');
   const toggle = hero.querySelector('.atlas-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
-  if (!gl || !window.SPIRA_GEOMETRY) return;
+  if (!gl) return;
 
   // The three surfaces are rendered in local coordinates. Y is superior.
   const anatomyVertex = `
@@ -175,8 +180,7 @@
   }
 
   // Generate smooth, area-weighted surface normals once when uploading a mesh.
-  function upload(encoded) {
-    const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+  function upload(bytes) {
     const count = new DataView(bytes.buffer).getUint32(0,true);
     const p = bytes.subarray(4, 4 + count * 4);
     const triangles = new Uint16Array(bytes.buffer, 4 + count * 4);
@@ -309,27 +313,31 @@
       if (!paused) raf = requestAnimationFrame(step);
     }
   }
-  function resize() {
-    width = hero.clientWidth;
-    height = hero.clientHeight;
-    if (!width || !height) return;
-    dpr = Math.min(devicePixelRatio || 1, 2, 2600 / width);
+  function resize(force = false) {
+    const w = hero.clientWidth, h = hero.clientHeight;
+    if (!w || !h) return;
+    const scale = Math.min(devicePixelRatio || 1, 2, 2600 / w);
+    if (!force && width === w && height === h && dpr === scale) return;
+    width = w;
+    height = h;
+    dpr = scale;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     refresh();
   }
   function pause(value) {
+    const changed = paused !== value;
     paused = value;
     toggle.setAttribute('aria-label',paused ? 'Play background animation' : 'Pause background animation');
     toggle.title = toggle.getAttribute('aria-label');
     toggle.classList.toggle('paused', paused);
-    refresh();
+    if (changed) refresh();
   }
 
   function initialize() {
     try {
       setup();
-      resize();
+      resize(true);
     } catch (error) {
       console.warn('Keeping static header artwork.', error);
       return false;
@@ -342,8 +350,9 @@
   toggle.addEventListener('click', () => pause(!paused));
   pause(paused);
   reduced.addEventListener('change', () => pause(reduced.matches));
-  new ResizeObserver(resize).observe(hero);
+  new ResizeObserver(() => resize()).observe(hero);
   new IntersectionObserver(([entry]) => {
+    if (inView === entry.isIntersecting) return;
     inView = entry.isIntersecting;
     refresh();
   }).observe(hero);

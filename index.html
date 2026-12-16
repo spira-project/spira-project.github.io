@@ -6,31 +6,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SPIRA learns how much target-prefix correction to retain for autoregressive 3D medical image translation.">
   <meta name="theme-color" content="#ffffff">
-  <script src="static/js/theme.js"></script>
+  <script>
+    // Restore the saved theme before the first paint.
+    try { if (localStorage.getItem("spira.theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="SPIRA | Source or Prefix?">
   <meta property="og:description" content="Retaining What Helps the Target in Autoregressive 3D Medical Image Translation.">
   <title>SPIRA | Source or Prefix?</title>
   <link rel="icon" href="static/images/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="static/vendor/bulma.min.css">
-  <link rel="stylesheet" href="static/css/project.css?v=20261216-atlas">
-  <link rel="stylesheet" href="static/css/retraction-demo.css?v=20261129-ablation-polish">
-  <link rel="stylesheet" href="static/css/figure-interactive.css?v=20261129-method-panels">
-  <link rel="stylesheet" href="static/css/ablation.css?v=20261129-ablation-polish">
+  <link rel="stylesheet" href="static/css/project.css?v=20261216-fast">
   <link rel="stylesheet" href="static/css/theme.css?v=20261216-atlas">
-  <script src="static/js/config.js?v=20261205-publication" defer></script>
+  <link rel="preload" href="static/images/atlas/brain.webp?v=2" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="static/images/atlas/lungs.webp?v=2" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="static/js/theme.js?v=20261216-fast" defer></script>
+  <script id="atlas-data" src="static/js/hero-geometry.js?v=20261216-fast" async></script>
+  <script src="static/js/hero.js?v=20261216-fast" defer></script>
+  <script src="static/js/config.js?v=20261216-fast" defer></script>
   <script src="static/js/results-data.js" defer></script>
   <script src="static/js/figure-regions.js?v=20261129-figures" defer></script>
   <script src="static/js/context-figure-regions.js?v=20261129-figures" defer></script>
-  <script src="static/js/figure-interactive.js?v=20261129-caption-emphasis" defer></script>
-  <script src="static/js/project.js?v=20261216-visitors" defer></script>
+  <script src="static/js/figure-interactive.js?v=20261216-fast" defer></script>
+  <script src="static/js/project.js?v=20261216-fast" defer></script>
   <script src="static/js/navigation.js?v=20261216-research" defer></script>
   <script src="static/js/qualitative.js" defer></script>
   <script src="static/js/retraction-demo.js?v=20261129-ablation-polish" defer></script>
   <script src="static/js/ablation-data.js?v=20261129-ablation-polish" defer></script>
   <script src="static/js/ablation.js?v=20261129-ablation-polish" defer></script>
-  <script src="static/js/hero-geometry.js?v=20261216-atlas" defer></script>
-  <script src="static/js/hero.js?v=20261216-atlas" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,32 +56,32 @@
           </div>
           <ul aria-labelledby="research-title">
             <li><a href="https://meduet.github.io/" target="_blank" rel="noopener noreferrer">
-              <img class="work-icon" src="static/images/projects/meduet.svg" width="34" height="34" alt="">
+              <img class="work-icon" loading="lazy" src="static/images/projects/meduet.svg" width="34" height="34" alt="">
               <strong>MeDUET</strong><span class="work-venue">arXiv 2026</span>
               <span class="work-description">One model separates anatomy from appearance to synthesize and analyze 3D medical images.</span>
             </a></li>
             <li><a href="https://copedit.github.io/" target="_blank" rel="noopener noreferrer">
-              <img class="work-icon" src="static/images/projects/copedit.svg" width="34" height="34" alt="">
+              <img class="work-icon" loading="lazy" src="static/images/projects/copedit.svg" width="34" height="34" alt="">
               <strong>CoPeDiT</strong><span class="work-venue">TMLR 2026</span>
               <span class="work-description">A diffusion transformer reconstructs missing MRI modalities and slices.</span>
             </a></li>
             <li><a href="https://cardiofad.github.io/" target="_blank" rel="noopener noreferrer">
-              <img class="work-icon" src="static/images/projects/cardiofad.svg" width="34" height="34" alt="">
+              <img class="work-icon" loading="lazy" src="static/images/projects/cardiofad.svg" width="34" height="34" alt="">
               <strong>CardioFAD</strong><span class="work-venue">NeurIPS 2026</span>
               <span class="work-description">Keyframe diffusion turns a single cardiac scan into a sequence showing the heart in motion.</span>
             </a></li>
             <li><a href="https://volumeprobe.github.io/" target="_blank" rel="noopener noreferrer">
-              <img class="work-icon" src="static/images/projects/volumeprobe.svg" width="34" height="34" alt="">
+              <img class="work-icon" loading="lazy" src="static/images/projects/volumeprobe.svg" width="34" height="34" alt="">
               <strong>VolumeProbe</strong><span class="work-venue">NeurIPS 2026</span>
               <span class="work-description">VolumeProbe selects diverse, informative regions of 3D scans for self-supervised learning.</span>
             </a></li>
             <li><a href="#top" aria-current="page">
-              <img class="work-icon" src="static/images/favicon.svg?v=2" width="34" height="34" alt="">
+              <img class="work-icon" loading="lazy" src="static/images/favicon.svg?v=2" width="34" height="34" alt="">
               <strong>SPIRA</strong><span class="work-venue">arXiv 2026</span>
               <span class="work-description">SPIRA learns how much context to retain from earlier predictions during 3D image translation.</span>
             </a></li>
-            <li><a href="https://github.com/JK-Liu7/StreamRefine" target="_blank" rel="noopener noreferrer">
-              <img class="work-icon" src="static/images/projects/streamrefine.svg" width="34" height="34" alt="">
+            <li><a href="https://streamrefine.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" loading="lazy" src="static/images/projects/streamrefine.svg" width="34" height="34" alt="">
               <strong>StreamRefine</strong><span class="work-venue">Preprint 2026</span>
               <span class="work-description">StreamRefine learns when another refinement step will improve a translated 3D scan.</span>
             </a></li>
@@ -128,7 +131,11 @@
 
     <section class="teaser-section"><div class="container page-width">
       <div class="tldr" aria-label="TL;DR"><p>SPIRA learns <strong class="gradient-text">how much prefix correction to retain</strong>, balancing source anatomy and target context for <strong class="gradient-text">3D medical image translation.</strong></p></div>
-      <figure class="paper-figure"><div class="media-slot teaser-slot" data-image="teaser"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>Teaser</strong><span>Figure to be added</span></div></div><figcaption>Retain useful target context. Retract harmful or unnecessary prefix corrections.</figcaption></figure>
+      <figure class="paper-figure"><a class="media-slot has-image" data-image="teaser" href="static/images/teaser.png" target="_blank" rel="noopener">
+          <img fetchpriority="high" decoding="async" width="2337" height="839"
+            src="static/images/preview/teaser-982.webp" srcset="static/images/preview/teaser-982.webp 982w, static/images/preview/teaser-1920.webp 1920w"
+            sizes="(max-width: 740px) calc(100vw - 60px), min(84vw, 982px)" alt="SPIRA teaser: source–prefix balance and selective correction retention.">
+        </a><figcaption>Retain useful target context. Retract harmful or unnecessary prefix corrections.</figcaption></figure>
     </div></section>
 
     <section class="page-section" id="abstract" aria-labelledby="abstract-title"><div class="container text-width">
@@ -140,7 +147,11 @@
       <div class="section-heading"><span class="eyebrow">Why balance source and prefix?</span><h2 id="motivation-title">Motivation</h2></div>
       <p class="section-lead">A strong correction is not always a useful correction.</p>
       <p class="section-description">The source anchors anatomy; the prefix adds target-side context. Their value varies across regions, and a large prediction change can either help or hurt the true target.</p>
-      <figure class="paper-figure"><div class="media-slot" data-image="motivation"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>Source, prefix &amp; the utility–effect gap</strong><span>Motivation figure to be added</span></div></div><figcaption>Prediction change measures effect. Target-loss change reveals utility.</figcaption></figure>
+      <figure class="paper-figure"><a class="media-slot has-image" data-image="motivation" href="static/images/motivation.png" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" width="3078" height="1814"
+            src="static/images/preview/motivation-982.webp" srcset="static/images/preview/motivation-982.webp 982w, static/images/preview/motivation-1920.webp 1920w"
+            sizes="(max-width: 740px) calc(100vw - 60px), min(84vw, 982px)" alt="Source and prefix evidence vary by region; similar predictive effects can have different target utility.">
+        </a><figcaption>Prediction change measures effect. Target-loss change reveals utility.</figcaption></figure>
       <div class="insight"><p><strong>Insight.</strong> Source–prefix balance varies across regions. <b class="gradient-text">A correction’s predictive effect alone cannot determine whether it helps the target.</b></p></div>
     </div></section>
 
@@ -205,7 +216,11 @@
         </div>
         <noscript><p class="retraction-note">Enable JavaScript to adjust the slider.</p></noscript>
       </div>
-      <figure class="paper-figure"><div class="media-slot framework-slot" data-image="framework"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>SPIRA framework</strong><span>Method figure to be added</span></div></div><figcaption>A shared AR predictor, a maximal zero-regret training oracle, and a correction-aware gate.</figcaption></figure>
+      <figure class="paper-figure"><a class="media-slot has-image" data-image="framework" href="static/images/framework.png" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" width="7364" height="3262"
+            src="static/images/preview/framework-978.webp" srcset="static/images/preview/framework-978.webp 978w, static/images/preview/framework-1920.webp 1920w"
+            sizes="(max-width: 740px) calc(100vw - 60px), min(84vw, 978px)" alt="SPIRA framework: shared AR predictor, maximal zero-regret oracle, and correction-aware gate.">
+        </a><figcaption>A shared AR predictor, a maximal zero-regret training oracle, and a correction-aware gate.</figcaption></figure>
       <div class="animation-heading"><div><span class="eyebrow">Interactive walkthrough</span><h3>How SPIRA works</h3></div><a href="static/animation/SPIRA_How_It_Works.html" target="_blank" rel="noopener">Open animation</a></div>
       <iframe id="method-animation" class="method-animation" src="static/animation/embed.html?v=20261216" title="How SPIRA works: a five-chapter interactive animation" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
     </div></section>
@@ -256,10 +271,26 @@
             <button type="button" id="qual-tab-synthrad" role="tab" aria-selected="false" aria-controls="qual-synthrad" tabindex="-1">SynthRAD</button>
             <button type="button" id="qual-tab-autopet" role="tab" aria-selected="false" aria-controls="qual-autopet" tabindex="-1">AutoPET</button>
           </div>
-          <div class="qualitative-panel" id="qual-brats-t1" role="tabpanel" aria-labelledby="qual-tab-brats-t1" tabindex="0"><figure class="paper-figure"><div class="media-slot" data-image="qualitativeBratsT1"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>BraTS · T1n → T1c &amp; T1c → T1n</strong><span>Figure 11 to be added</span></div></div><figcaption>T1n → T1c (upper) and T1c → T1n (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
-          <div class="qualitative-panel" id="qual-brats-t2" role="tabpanel" aria-labelledby="qual-tab-brats-t2" tabindex="0" hidden><figure class="paper-figure"><div class="media-slot" data-image="qualitativeBratsT2"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>BraTS · T2w → T2f &amp; T2f → T1c</strong><span>Figure 12 to be added</span></div></div><figcaption>T2w → T2f (upper) and T2f → T1c (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
-          <div class="qualitative-panel" id="qual-synthrad" role="tabpanel" aria-labelledby="qual-tab-synthrad" tabindex="0" hidden><figure class="paper-figure"><div class="media-slot" data-image="qualitativeSynthrad"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>SynthRAD · MRI → CT &amp; CBCT → CT</strong><span>Figure 13 to be added</span></div></div><figcaption>MRI → CT (upper) and CBCT → CT (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
-          <div class="qualitative-panel" id="qual-autopet" role="tabpanel" aria-labelledby="qual-tab-autopet" tabindex="0" hidden><figure class="paper-figure"><div class="media-slot" data-image="qualitativeAutopet"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>AutoPET · CT → PET &amp; PET → CT</strong><span>Figure 14 to be added</span></div></div><figcaption>CT → PET (upper) and PET → CT (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
+          <div class="qualitative-panel" id="qual-brats-t1" role="tabpanel" aria-labelledby="qual-tab-brats-t1" tabindex="0"><figure class="paper-figure"><a class="media-slot has-image" data-image="qualitativeBratsT1" href="static/images/qualitative_brats1.png" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" width="2225" height="3326"
+            src="static/images/preview/qualitative_brats1-864.webp" srcset="static/images/preview/qualitative_brats1-864.webp 864w, static/images/preview/qualitative_brats1-1920.webp 1920w"
+            sizes="(max-width: 740px) calc(100vw - 60px), min(84vw, 864px)" alt="Figure 11: BraTS 2024 T1n to T1c and T1c to T1n, three anatomical views and error maps.">
+        </a><figcaption>T1n → T1c (upper) and T1c → T1n (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
+          <div class="qualitative-panel" id="qual-brats-t2" role="tabpanel" aria-labelledby="qual-tab-brats-t2" tabindex="0" hidden><figure class="paper-figure"><a class="media-slot has-image" data-image="qualitativeBratsT2" href="static/images/qualitative_brats2.png" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" width="2734" height="4069"
+            src="static/images/preview/qualitative_brats2-864.webp" srcset="static/images/preview/qualitative_brats2-864.webp 864w, static/images/preview/qualitative_brats2-1920.webp 1920w"
+            sizes="(max-width: 740px) calc(100vw - 60px), min(84vw, 864px)" alt="Figure 12: BraTS 2024 T2w to T2f and T2f to T1c, three anatomical views and error maps.">
+        </a><figcaption>T2w → T2f (upper) and T2f → T1c (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
+          <div class="qualitative-panel" id="qual-synthrad" role="tabpanel" aria-labelledby="qual-tab-synthrad" tabindex="0" hidden><figure class="paper-figure"><a class="media-slot has-image" data-image="qualitativeSynthrad" href="static/images/qualitative_synthrad.png" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" width="2219" height="3036"
+            src="static/images/preview/qualitative_synthrad-864.webp" srcset="static/images/preview/qualitative_synthrad-864.webp 864w, static/images/preview/qualitative_synthrad-1920.webp 1920w"
+            sizes="(max-width: 740px) calc(100vw - 60px), min(84vw, 864px)" alt="Figure 13: SynthRAD 2025 MRI to CT and CBCT to CT, three anatomical views and error maps.">
+        </a><figcaption>MRI → CT (upper) and CBCT → CT (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
+          <div class="qualitative-panel" id="qual-autopet" role="tabpanel" aria-labelledby="qual-tab-autopet" tabindex="0" hidden><figure class="paper-figure"><a class="media-slot has-image" data-image="qualitativeAutopet" href="static/images/qualitative_autopet.png" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" width="2189" height="3488"
+            src="static/images/preview/qualitative_autopet-864.webp" srcset="static/images/preview/qualitative_autopet-864.webp 864w, static/images/preview/qualitative_autopet-1920.webp 1920w"
+            sizes="(max-width: 740px) calc(100vw - 60px), min(84vw, 864px)" alt="Figure 14: AutoPET CT to PET and PET to CT, three anatomical views and error maps.">
+        </a><figcaption>CT → PET (upper) and PET → CT (lower). Axial, coronal, and sagittal views with corresponding error maps.</figcaption></figure></div>
         </div>
         <div class="insight"><p><strong>Insight.</strong> The illustrated cases show <b class="gradient-text">lower local residual errors while maintaining target-specific appearance.</b></p></div>
       </article>
@@ -287,17 +318,29 @@
       </article>
       <article class="experiment-card" id="rq3" aria-labelledby="rq3-title">
         <div class="experiment-heading"><span class="rq-badge">RQ3</span><div><h3 id="rq3-title">Same effect. Different utility.</h3><p>Target alignment determines whether to retain, partially retract, or fully retract.</p></div></div>
-        <figure class="paper-figure"><div class="media-slot" data-image="utilityEffect"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>Explaining the utility–effect gap</strong><span>Analysis figure to be added</span></div></div><figcaption>Matched-effect geometry, regret paths, and source-confidence analysis on a frozen predictor under teacher forcing.</figcaption></figure>
+        <figure class="paper-figure"><a class="media-slot has-image" data-image="utilityEffect" href="static/images/utility_effect.png" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" width="3932" height="1257"
+            src="static/images/preview/utility_effect-920.webp" srcset="static/images/preview/utility_effect-920.webp 920w, static/images/preview/utility_effect-1920.webp 1920w"
+            sizes="(max-width: 740px) calc(100vw - 60px), min(84vw, 920px)" alt="Figure 5: effect–utility geometry, regret paths, and source-confidence analysis.">
+        </a><figcaption>Matched-effect geometry, regret paths, and source-confidence analysis on a frozen predictor under teacher forcing.</figcaption></figure>
         <div class="insight"><p><strong>Insight.</strong> Target alignment explains different source–prefix balances at similar effects. <b class="gradient-text">Even useful prefix corrections need not be retained in full.</b></p></div>
       </article>
       <article class="experiment-card" id="rq4" aria-labelledby="rq4-title">
         <div class="experiment-heading"><span class="rq-badge">RQ4</span><div><h3 id="rq4-title">From retraction to better generation</h3><p>A learned balance transfers to generated-prefix states.</p></div></div>
-        <figure class="paper-figure"><div class="media-slot" data-image="actionability"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>Selective retraction &amp; generation gains</strong><span>Analysis figure to be added</span></div></div><figcaption>Free-running gains, agreement with oracle predictions, and gains across baseline-actionability deciles.</figcaption></figure>
+        <figure class="paper-figure"><a class="media-slot has-image" data-image="actionability" href="static/images/actionablity.png" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" width="5113" height="1624"
+            src="static/images/preview/actionablity-920.webp" srcset="static/images/preview/actionablity-920.webp 920w, static/images/preview/actionablity-1920.webp 1920w"
+            sizes="(max-width: 740px) calc(100vw - 60px), min(84vw, 920px)" alt="Figure 6: selective-retraction gains, oracle agreement, and actionability.">
+        </a><figcaption>Free-running gains, agreement with oracle predictions, and gains across baseline-actionability deciles.</figcaption></figure>
         <div class="insight"><p><strong>Insight.</strong> SPIRA better matches oracle decisions and improves generation, with <b class="gradient-text">larger gains when more prefix correction can be safely retracted.</b></p></div>
       </article>
       <article class="experiment-card" aria-labelledby="retraction-title">
         <div class="experiment-heading"><span class="rq-badge">RQ4</span><div><h3 id="retraction-title">Retract where needed. Retain what helps.</h3><p>Two complementary behaviors in local target regions.</p></div></div>
-        <figure class="paper-figure"><div class="media-slot" data-image="retractionCases"><div class="media-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><strong>Selective prefix retraction</strong><span>Retract-dominant &amp; retain-dominant cases to be added</span></div></div><figcaption>Green denotes stronger retention; purple denotes stronger retraction.</figcaption></figure>
+        <figure class="paper-figure"><a class="media-slot has-image" data-image="retractionCases" href="static/images/qualitative_retraction.png" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" width="3268" height="1193"
+            src="static/images/preview/qualitative_retraction-916.webp" srcset="static/images/preview/qualitative_retraction-916.webp 916w, static/images/preview/qualitative_retraction-1920.webp 1920w"
+            sizes="(max-width: 740px) calc(100vw - 60px), min(84vw, 916px)" alt="Figure 7: retract-dominant and retain-dominant examples.">
+        </a><figcaption>Green denotes stronger retention; purple denotes stronger retraction.</figcaption></figure>
         <div class="insight"><p><strong>Insight.</strong> SPIRA <b class="gradient-text">removes harmful corrections while preserving target-useful context</b>, adapting to local prediction needs.</p></div>
       </article>
     </div></section>

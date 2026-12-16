@@ -1,4 +1,4 @@
-/* Hover geometry selects pixels from the supplied PNGs; it is not chart data. */
+/* Hover geometry is normalized to the original figure, independent of preview resolution. */
 (() => {
   'use strict';
   const manifest = { ...window.SPIRA_FIGURE_REGIONS, ...window.SPIRA_CONTEXT_FIGURE_REGIONS };
@@ -139,7 +139,7 @@
     if (backdropDown && event.target === dialog) dialog.close();
   });
 
-  function build(meta, source, alt, expanded = false) {
+  function build(meta, image, originalURL, expanded = false) {
     const uid = `analysis-${++serial}`;
     const root = html('div', 'analysis-interactive');
     root.dataset.figure = meta.figure;
@@ -147,7 +147,7 @@
     const toolbar = html('div', 'analysis-toolbar');
     const actions = html('div', 'analysis-actions');
     const original = html('a', 'analysis-action', 'Original ↗');
-    original.href = source;
+    original.href = originalURL;
     original.target = '_blank';
     original.rel = 'noopener';
     original.setAttribute('aria-label', `Open original Figure ${meta.figure}`);
@@ -160,13 +160,18 @@
       const expand = button('Expand ↗', () => {
         if (dialog.open) return;
         restoreFocus = expand;
-        const modal = build(meta, source, alt, true);
+        const detail = new Image(meta.width, meta.height);
+        detail.alt = image.alt;
+        detail.decoding = 'async';
+        detail.src = image.currentSrc || image.src;
+        const modal = build(meta, detail, originalURL, true);
         disposeModal = modal.dispose;
         dialog.replaceChildren(modal.root);
         dialog.setAttribute('aria-label', `Explore Figure ${meta.figure}`);
         dialog.style.setProperty('--analysis-modal-width', meta.height > meta.width * .8 ? '770px' : '1250px');
         document.documentElement.classList.add('analysis-explorer-open');
         dialog.showModal();
+        window.SPIRA_SHOW_ORIGINAL(detail, originalURL);
         dialog.querySelector('[aria-label="Close interactive figure"]').focus();
       });
       expand.setAttribute('aria-label', `Expand interactive Figure ${meta.figure}`);
@@ -176,12 +181,6 @@
     root.append(toolbar);
     const scroller = html('div', 'analysis-canvas-scroll');
     const stage = html('div', 'analysis-stage');
-    const image = html('img');
-    image.decoding = 'async';
-    image.src = source;
-    image.alt = alt;
-    image.width = meta.width;
-    image.height = meta.height;
     image.draggable = false;
     stage.append(image);
     const overlay = svg('svg', { viewBox: '0 0 1000 1000', preserveAspectRatio: 'none', class: 'analysis-overlay', role: 'group', 'aria-label': `Figure ${meta.figure} interactive regions. Arrow keys select a region; Enter pins it; Escape clears the selection.` });
@@ -270,7 +269,7 @@
       title.hidden = false;
       setReadoutText(detail, region.detail, meta.figure, region.id);
       highlight.setAttribute('class', `analysis-highlight ${region.kind === 'line' ? 'is-line' : 'is-tile'}`);
-      highlight.append(svg('image', { href: source, x: 0, y: 0, width: 1000, height: 1000, preserveAspectRatio: 'none', mask: `url(#${masks.get(region.id)})` }));
+      highlight.append(svg('image', { href: image.currentSrc || image.src, x: 0, y: 0, width: 1000, height: 1000, preserveAspectRatio: 'none', mask: `url(#${masks.get(region.id)})` }));
       if (region.rect) {
         const [x, y, w, h] = region.rect;
         highlight.append(box(region.rect, { fill: 'none', stroke: region.color || '#706bb2', 'stroke-width': 1.8, 'vector-effect': 'non-scaling-stroke' }));
@@ -319,6 +318,9 @@
       render();
     });
     function clear() { hovered = focused = pinned = null; shown = undefined; render(); }
+    image.addEventListener('load', () => {
+      highlight.querySelector('image')?.setAttribute('href', image.currentSrc || image.src);
+    });
     root.addEventListener('keydown', event => {
       if (event.key === 'Escape' && (hovered || focused || pinned)) {
         event.preventDefault();
@@ -334,13 +336,13 @@
     return { root, dispose: () => reduced.removeEventListener('change', motionChanged) };
   }
 
-  // Called by the shared image loader only after successful decoding. An asset
-  // with changed geometry keeps the ordinary click-to-expand fallback.
-  window.SPIRA_ENHANCE_FIGURE = (slot, original) => {
+  // Build the controls without waiting for lazy media. Width and height in the
+  // document describe the source PNG, even when the browser selects a preview.
+  window.SPIRA_ENHANCE_FIGURE = (slot, image) => {
     const key = slot.dataset.image;
     const meta = manifest[key];
-    if (!meta || original.naturalWidth !== meta.width || original.naturalHeight !== meta.height) return false;
-    const component = build(meta, original.currentSrc || original.src, original.alt);
+    if (!meta || +image.getAttribute('width') !== meta.width || +image.getAttribute('height') !== meta.height) return false;
+    const component = build(meta, image, slot.href);
     component.root.dataset.image = key;
     component.root.dataset.interactive = 'true';
     slot.replaceWith(component.root);

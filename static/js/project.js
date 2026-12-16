@@ -8,7 +8,10 @@
       url.searchParams.set('query_only', 'true');
     }
     badge.addEventListener('load', () => { badge.hidden = false; }, { once: true });
-    badge.src = url.href;
+    // A slow third-party counter must not hold the page's load event open.
+    const requestCount = () => { badge.src = url.href; };
+    if (document.readyState === 'complete') requestCount();
+    else window.addEventListener('load', requestCount, { once: true });
   }
 
   const config = window.SPIRA_CONFIG || {};
@@ -129,33 +132,49 @@
   lightbox.querySelector('button').addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
   lightbox.addEventListener('close', () => { document.body.style.overflow = ''; lastFigure?.focus({ preventScroll: true }); });
-  document.querySelectorAll('[data-image]').forEach(slot => {
-    const item = config.images?.[slot.dataset.image];
-    if (!item?.src) return;
-    const image = new Image();
-    image.alt = item.alt || '';
-    image.decoding = 'async';
-    image.onload = () => {
-      if (window.SPIRA_ENHANCE_FIGURE?.(slot, image)) return;
-      slot.replaceChildren(image);
-      slot.classList.add('has-image');
-      slot.tabIndex = 0;
-      slot.setAttribute('role', 'button');
-      slot.setAttribute('aria-label', `Expand figure: ${image.alt}`);
-      function expand() {
-        lastFigure = slot;
-        const expanded = lightbox.querySelector('img');
-        expanded.src = image.src;
-        expanded.alt = image.alt;
-        lightbox.querySelector('p').textContent = slot.closest('figure')?.querySelector('figcaption')?.textContent || '';
-        lightbox.showModal();
-        document.body.style.overflow = 'hidden';
-      }
-      slot.addEventListener('click', expand);
-      slot.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); expand(); } });
+  // Keep the preview visible while a requested high-resolution PNG downloads.
+  window.SPIRA_SHOW_ORIGINAL = async (image, url) => {
+    const preview = image.src;
+    if (preview === url) return;
+    try { await image.decode(); } catch { /* The original can still load. */ }
+    if (!image.isConnected || !image.closest('dialog[open]')) return;
+    image.addEventListener('error', () => { image.src = preview; }, { once: true });
+    image.src = url;
+  };
+
+  document.querySelectorAll('a[data-image]').forEach(slot => {
+    const image = slot.querySelector('img');
+    const original = slot.href;
+    const fallback = () => {
+      image.removeAttribute('srcset');
+      image.src = original;
     };
-    image.onerror = () => { slot.querySelector('.media-placeholder span:last-child').textContent = 'Figure unavailable'; };
-    image.src = item.src;
+    if (image.complete && !image.naturalWidth) fallback();
+    else image.addEventListener('error', fallback, { once: true });
+    if (window.SPIRA_ENHANCE_FIGURE?.(slot, image)) return;
+    slot.setAttribute('role', 'button');
+    slot.setAttribute('aria-haspopup', 'dialog');
+    slot.setAttribute('aria-label', `Expand figure: ${image.alt}`);
+    slot.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      lastFigure = slot;
+      const expanded = new Image();
+      expanded.alt = image.alt;
+      expanded.decoding = 'async';
+      expanded.src = image.currentSrc || image.src;
+      lightbox.querySelector('img').replaceWith(expanded);
+      lightbox.querySelector('p').textContent = slot.closest('figure')?.querySelector('figcaption')?.textContent || '';
+      lightbox.showModal();
+      window.SPIRA_SHOW_ORIGINAL(expanded, original);
+      document.body.style.overflow = 'hidden';
+    });
+    slot.addEventListener('keydown', event => {
+      if (event.key === ' ') { event.preventDefault(); slot.click(); }
+    });
+  });
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('.paper-figure img[loading="lazy"]').forEach(image => { image.loading = 'eager'; });
   });
 
   const citation = (config.bibtex || '').trim();
