@@ -13,11 +13,11 @@
   <title>SPIRA | Source or Prefix?</title>
   <link rel="icon" href="static/images/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="static/vendor/bulma.min.css">
-  <link rel="stylesheet" href="static/css/project.css?v=20261216-flow">
+  <link rel="stylesheet" href="static/css/project.css?v=20261216-atlas">
   <link rel="stylesheet" href="static/css/retraction-demo.css?v=20261129-ablation-polish">
   <link rel="stylesheet" href="static/css/figure-interactive.css?v=20261129-method-panels">
   <link rel="stylesheet" href="static/css/ablation.css?v=20261129-ablation-polish">
-  <link rel="stylesheet" href="static/css/theme.css?v=20261216-flow">
+  <link rel="stylesheet" href="static/css/theme.css?v=20261216-atlas">
   <script src="static/js/config.js?v=20261205-publication" defer></script>
   <script src="static/js/results-data.js" defer></script>
   <script src="static/js/figure-regions.js?v=20261129-figures" defer></script>
@@ -29,6 +29,8 @@
   <script src="static/js/retraction-demo.js?v=20261129-ablation-polish" defer></script>
   <script src="static/js/ablation-data.js?v=20261129-ablation-polish" defer></script>
   <script src="static/js/ablation.js?v=20261129-ablation-polish" defer></script>
+  <script src="static/js/hero-geometry.js?v=20261216-atlas" defer></script>
+  <script src="static/js/hero.js?v=20261216-atlas" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -100,52 +102,15 @@
   </nav>
   <main id="main">
     <section class="hero publication-header" id="top" aria-labelledby="paper-title">
-      <div class="scan-field" aria-hidden="true">
-        <div class="scan-stack scan-source">
-          <div class="scan scan-top" data-label="CT"><img src="static/images/scans/ct-coronal.webp" alt=""></div>
-          <div class="scan scan-bottom" data-label="PET"><img src="static/images/scans/pet-axial.webp" alt=""></div>
-          <div class="scan scan-main" data-label="MRI"><img src="static/assets/spira/axial-target.webp" alt=""></div>
-        </div>
-        <div class="scan-stack scan-target">
-          <div class="scan scan-top" data-label="MRI"><img src="static/images/scans/mri-axial.webp" alt=""></div>
-          <div class="scan scan-bottom" data-label="PET"><img src="static/images/scans/pet-projection.webp" alt=""></div>
-          <div class="scan scan-main" data-label="CT"><img src="static/images/scans/ct-axial.webp" alt=""></div>
-        </div>
+      <div class="atlas" aria-hidden="true">
+        <canvas class="atlas-canvas" hidden></canvas>
+        <div class="atlas-still"></div>
       </div>
+      <button type="button" class="atlas-toggle" hidden aria-label="Pause background animation">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path class="pause-icon" d="M5 3v12M13 3v12"/><path class="play-icon" d="M5 3v12l10-6z"/></svg>
+      </button>
       <div class="hero-body"><div class="container page-width"><div class="columns is-centered"><div class="column has-text-centered">
-      <div class="project-heading">
-        <svg class="scan-flow" viewBox="0 -100 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="flow-ink" gradientUnits="userSpaceOnUse" x2="1000">
-              <stop stop-color="var(--flow-green)"/>
-              <stop offset=".5" stop-color="var(--flow-blue)"/>
-              <stop offset="1" stop-color="var(--flow-violet)"/>
-            </linearGradient>
-            <linearGradient id="flow-reverse" href="#flow-ink" gradientTransform="translate(1000 0) scale(-1 1)"/>
-            <path id="flow-path" pathLength="1000" d="M0 28 C81 28 99 -61 191 -61 S301 -8 384 -8 C437 -8 463 -5 500 0 S563 8 616 8 C699 8 722 -33 809 -33 S919 28 1000 28"/>
-            <g id="flow-trails">
-              <use href="#flow-path" opacity=".45"/>
-              <use href="#flow-path" transform="translate(0 2) scale(1 .87)" opacity=".24"/>
-              <use href="#flow-path" transform="translate(0 4) scale(1 .74)" opacity=".14"/>
-            </g>
-          </defs>
-          <g class="flow-strand">
-            <use href="#flow-trails"/>
-            <use class="flow-pulse" href="#flow-path"/>
-            <use class="flow-halo" href="#flow-path"/>
-            <use class="flow-spark" href="#flow-path"/>
-          </g>
-          <g transform="translate(1000 0) scale(-1 1)" stroke="url(#flow-reverse)">
-            <g class="flow-strand flow-return">
-              <use href="#flow-trails"/>
-              <use class="flow-pulse" href="#flow-path"/>
-              <use class="flow-halo" href="#flow-path"/>
-              <use class="flow-spark" href="#flow-path"/>
-            </g>
-          </g>
-        </svg>
-        <span class="project-name">SPIRA</span>
-      </div>
+      <div class="project-heading"><span class="project-name">SPIRA</span></div>
       <h1 class="publication-title" id="paper-title"><span class="title-question"><span class="title-source">Source</span> or <span class="title-prefix">Prefix</span>?</span><span class="title-main">Retaining <span class="title-target">What Helps the Target</span></span><span class="title-sub">in Autoregressive 3D Medical Image Translation</span></h1>
       <div class="publication-authors">
         <span><a href="https://junkailiu7.github.io/" target="_blank" rel="noopener noreferrer">Junkai Liu</a><sup>1</sup></span>
@@ -345,7 +310,7 @@
   </main>
   <footer class="footer site-footer"><div class="container text-width">
     <p>Adapted from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
-    <p>Header images from SPIRA, <a href="https://doi.org/10.5281/zenodo.14918213">SynthRAD2025</a> and <a href="https://doi.org/10.7937/gkr0-xv29">FDG-PET-CT-Lesions</a>. <a href="https://github.com/spira-project/spira-project.github.io/blob/main/static/vendor/THIRD_PARTY.md">Image credits and licenses</a></p>
+    <p>Header anatomy from <a href="https://www.mcgill.ca/bic/neuroinformatics/brain-atlases-human">MNI ICBM 152</a> and <a href="https://doi.org/10.5281/zenodo.14918213">SynthRAD2025</a>. <a href="https://github.com/spira-project/spira-project.github.io/blob/main/static/vendor/THIRD_PARTY.md">Image credits and licenses</a></p>
     <a class="visitor-count" href="https://laobi.icu/" target="_blank" rel="noopener noreferrer" title="About this page view counter">
       <img hidden referrerpolicy="no-referrer" alt="SPIRA visitor count" data-src="https://visitor-badge.laobi.icu/badge?page_id=spira-project.github.io.project-page&amp;left_text=visitors&amp;left_color=%23595559&amp;right_color=%231f63a3">
       <span class="visitor-fallback">Visitors</span>

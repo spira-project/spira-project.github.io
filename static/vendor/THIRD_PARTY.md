@@ -10,7 +10,14 @@ The [Inter](https://github.com/rsms/inter) Latin variable font is copyright 2016
 
 ## Header artwork
 
-The header combines illustrative views from different studies. These are separate examples, not matched subjects or model predictions. The brain MRI uses the SPIRA motivation figure. The five additional images are low-resolution renderings of selected numerical fields. They have been cropped, windowed, resampled and tinted for display.
+The animated header and its two still renders illustrate anatomy from independent sources. The meshes are decorative. They do not represent SPIRA predictions or a paired study. The geometry file contains simplified, quantized surface coordinates, shading values and triangle indices.
+
+- The brain surface was extracted from the T1-weighted [ICBM 152 nonlinear symmetric 2009a average template](https://www.mcgill.ca/bic/neuroinformatics/brain-atlases-human) distributed with [Nilearn](https://nilearn.github.io/stable/modules/generated/nilearn.datasets.load_mni152_template.html) 0.14.1. Copyright (C) 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
+- The lung surfaces and internal detail were extracted from a thoracic CT from Center A in the [SynthRAD2025 Grand Challenge training dataset](https://doi.org/10.5281/zenodo.14918213) by Adrian Thummerer, Erik van der Bijl, Arthur Galapon Jr., Florian Kamp, Matteo Maspero and contributors. See the [dataset description](https://doi.org/10.5281/zenodo.14918089) and [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+## Previous header views
+
+The earlier header used independent illustrative views. The brain MRI came from the SPIRA motivation figure. Five additional low-resolution views were cropped, windowed, resampled and tinted for display.
 
 - The abdominal MRI and both thoracic CT views use Center A from the [SynthRAD2025 Grand Challenge training dataset](https://doi.org/10.5281/zenodo.14918213) by Adrian Thummerer, Erik van der Bijl, Arthur Galapon Jr., Florian Kamp, Matteo Maspero and contributors. See the [dataset description](https://doi.org/10.5281/zenodo.14918089) and [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 - The PET images show an axial slab average and a coronal maximum-intensity projection of the torso from the FDG subset of [autoPET III](https://autopet.org/autopetiii.html). Gatidis, S., & Kuestner, T. (2022). *A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions)* [Data set]. The Cancer Imaging Archive. [doi:10.7937/GKR0-XV29](https://doi.org/10.7937/GKR0-XV29). See the [collection and data-use terms](https://www.cancerimagingarchive.net/collection/fdg-pet-ct-lesions/).

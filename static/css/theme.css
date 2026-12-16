@@ -35,13 +35,7 @@
     .section-dot { background:#53617b; border-color:#65738c; }
     .section-nav a.active .section-dot { box-shadow:0 0 0 5px #809ef42b; }
 
-    .publication-header {
-      --wash-left:#0a3038; --wash-center:#122147; --wash-right:#251d48; --dots:#90cbff33;
-      --scan-opacity:.68; --scan-faint:.4; --plate:#0c172b;
-    }
-    .scan-flow { --flow-green:#55e4cc; --flow-blue:#8abbff; --flow-violet:#bea1ff; }
-    .scan-source { --film:#16414d; --edge:#63dacd; --trace:#6df4d6; }
-    .scan-target { --film:#262e55; --edge:#9ba5ff; --trace:#c2abff; }
+    .publication-header { --aqua:#0c3748; --sky:#172a54; --mist:#2c2056; }
     .title-source { background-image:linear-gradient(100deg,#6de1bf,#85baff); }
     .title-prefix { background-image:linear-gradient(100deg,#85baff,#b293ff); }
     .title-target,.section-lead { color:#b0bcff; }

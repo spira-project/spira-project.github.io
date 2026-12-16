@@ -351,95 +351,50 @@ section[id],article[id]{scroll-margin-top:100px}
   .visitor-count img { height:17px; }
 }
 
-/* The scan planes and motion are confined to the header's decorative layer. */
+/* Anatomy and depth cues are decorative and separate from the paper figures. */
 .publication-header {
-  --wash-left:#d8f6f0; --wash-center:#e7f1ff; --wash-right:#eee7ff;
-  --dots:#4179b632; --scan-opacity:.48; --scan-faint:.32; --plate:#fff;
   isolation:isolate;
-  background:radial-gradient(ellipse 42% 75% at 0% 34%,var(--wash-left),transparent),
-             radial-gradient(ellipse 42% 75% at 100% 34%,var(--wash-right),transparent),
-             radial-gradient(ellipse 74% 92% at 50% -42%,var(--wash-center),transparent);
+  --aqua:#cdf6f2; --sky:#dbeaff; --mist:#eae4ff;
+  background:
+    radial-gradient(ellipse 41% 82% at -3% 42%,var(--aqua),transparent),
+    radial-gradient(ellipse 41% 82% at 103% 42%,var(--mist),transparent),
+    radial-gradient(ellipse 75% 72% at 50% -31%,var(--sky),transparent);
 }
-.scan-field,.scan-field::before { position:absolute; inset:0; z-index:-1; pointer-events:none; }
-.scan-field { max-width:1810px; margin:auto; mask-image:linear-gradient(#000 82%,transparent); }
-.scan-field::before {
-  content:"";
-  background:radial-gradient(circle,var(--dots) .8px,transparent 1px) center 0/20px 20px;
-  mask-image:linear-gradient(90deg,#000,transparent 38% 62%,#000);
+.atlas,.atlas-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.atlas {
+  z-index:-1; overflow:hidden;
+  mask-image:linear-gradient(#000 78%,transparent 100%);
 }
-.scan-stack {
-  position:absolute; top:0; width:min(25%,368px); height:100%;
-  color:var(--edge); perspective:1100px;
+.atlas-canvas { opacity:.93; }
+/* The two stills come from the same scene. Keep them until the canvas is ready. */
+.atlas-canvas[hidden] + .atlas-still {
+  position:absolute; inset:0; margin:auto; max-width:1760px;
+  background:url('../images/atlas/brain.webp') left center,
+             url('../images/atlas/lungs.webp') right center;
+  background-size:25.6% auto; background-repeat:no-repeat;
+  height:min(81%,34vw); bottom:auto;
 }
-.scan-source {
-  left:0; --film:#077c78; --edge:#279c9a; --trace:#225d95;
-  --beam:#7bfbe2; --phase:-1.5s;
-  --tilt:22deg; --skew:-8deg; --offset:clamp(-14px,-1vw,-5px);
+.atlas-toggle {
+  display:grid; place-items:center; position:absolute; z-index:1; cursor:pointer; bottom:24px; left:30px;
+  width:32px; height:32px; padding:0; border:1px solid var(--line); border-radius:50%;
+  color:var(--muted); background:var(--panel,#fff);
 }
-.scan-target {
-  right:0; --film:#6148a7; --edge:#7c79cf; --trace:#215caa;
-  --beam:#b6d5ff; --phase:-3.8s;
-  --tilt:-22deg; --skew:8deg; --offset:clamp(5px,1vw,14px);
+.atlas-toggle[hidden] { display:none; }
+.atlas-toggle:hover { color:var(--blue); border-color:currentColor; }
+.atlas-toggle svg { width:13px; height:13px; fill:currentColor; }
+.atlas-toggle .pause-icon { stroke:currentColor; stroke-width:3; stroke-linecap:round; }
+.atlas-toggle.paused .pause-icon,.atlas-toggle:not(.paused) .play-icon { display:none; }
+@media(max-width:740px) {
+  .atlas-canvas[hidden] + .atlas-still {
+    height:110px; background-size:min(30.4%,114px) auto; max-width:620px;
+  }
+  .atlas-toggle { bottom:6px; left:10px; width:28px; height:28px; }
 }
-.scan-stack::before {
-  content:""; position:absolute; inset:6% -12% 14%;
-  background:url('../images/scan-lines.svg') center/100% 100% no-repeat;
-  opacity:.54; mask-image:linear-gradient(#000 53%,transparent 94%);
-}
-.scan-target::before { transform:scaleX(-1); }
-.scan {
-  position:absolute; width:40%; aspect-ratio:1.3;
-  transform:rotateY(var(--tilt)) skewY(var(--skew));
-  border-radius:8%; border:1px solid var(--edge);
-  background:linear-gradient(142deg,var(--film),var(--trace));
-  box-shadow:0 14px 32px #32599a29,inset 0 0 0 4px #ffffff38;
-  opacity:var(--scan-faint);
-}
-.scan-top { top:6%; }
-.scan-bottom { top:64%; }
-.scan-source .scan-top { left:10%; }
-.scan-target .scan-top { right:10%; }
-.scan-source .scan-bottom { left:20%; }
-.scan-target .scan-bottom { right:20%; }
-.scan-main {
-  top:20%; width:61%; aspect-ratio:1.12; opacity:var(--scan-opacity);
-  box-shadow:0 24px 44px #33479a33,inset 0 0 0 4px #ffffff38,
-    var(--offset) 8px 0 -1px var(--plate),var(--offset) 8px var(--edge),
-    calc(2 * var(--offset)) 16px 0 -1px var(--plate),calc(2 * var(--offset)) 16px var(--edge);
-}
-.scan-source .scan-main { right:9%; }
-.scan-target .scan-main { left:9%; }
-.scan img { position:absolute; width:86%; height:84%; left:7%; top:8%; object-fit:contain; mix-blend-mode:screen; }
-.scan-source .scan-main img { transform:rotate(-90deg); }
-.scan::before {
-  content:attr(data-label); position:absolute; left:8%; top:7%;
-  color:white; font:600 clamp(8px,.7vw,11px)/1.3 Consolas,monospace; letter-spacing:.12em;
-}
-.scan::after {
-  content:""; position:absolute; right:8%; bottom:9%; width:15%; height:3%;
-  background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 5px);
-}
+@media print { .atlas,.atlas-toggle { display:none; } }
+
 .publication-header .hero-body { padding:54px 0 36px; }
 .project-heading { position:relative; margin:0 auto 19px; }
-/* Anchor the signal to the space between the wordmark and the question. */
-.scan-flow {
-  --flow-green:#09ae99; --flow-blue:#4388e8; --flow-violet:#9566df;
-  --spark-width:4px; --pulse-width:1.8px;
-  position:absolute; z-index:-1; left:50%; top:calc(100% + 8px); transform:translate(-50%,-50%);
-  width:min(75vw,1300px); height:clamp(112px,15vw,216px); max-width:none;
-  mask-image:linear-gradient(90deg,transparent 5%,#000 18% 82%,transparent 95%);
-  pointer-events:none; fill:none; stroke:url(#flow-ink); stroke-linecap:round; stroke-width:1.35;
-}
-.flow-pulse,.flow-halo,.flow-spark { opacity:0; }
-@media(max-width:1000px) {
-  .scan-flow { width:83vw; height:96px; stroke-width:1.9; --spark-width:6px; --pulse-width:2.6px; }
-}
-@media(max-width:740px) {
-  .scan-flow {
-    width:95vw; height:clamp(54px,17vw,78px); top:calc(100% + 10px);
-    stroke-width:2.5; --spark-width:9px; --pulse-width:3.5px;
-  }
-}
+
 .project-name {
   display:inline-block; padding-inline:.06em; font-size:clamp(56px,6vw,84px);
   font-family:"Comic Sans MS","Comic Sans",cursive;
@@ -463,30 +418,15 @@ section[id],article[id]{scroll-margin-top:100px}
   .publication-affiliations { flex-direction:column; }
 }
 @media(max-width:1180px){
-  .scan-stack { width:23%; height:min(100%,41vw); top:2%; }
-  .scan-main { width:66%; top:23%; }
-  .scan-top { top:3%; }
-  .scan-bottom { top:63%; }
   .nav-links { justify-content:safe center; }
   .nav-links a { padding-inline:9px; }
 }
 @media(max-width:900px){
-  .scan-stack { width:23%; height:36vw; }
-  .scan-main { top:20%; }
-  .scan::before,.scan::after { display:none; }
   .publication-header .hero-body { padding-block:44px 32px; }
   .publication-authors { font-size:17px; gap:8px 18px; }
 }
 @media(max-width:740px){
-  .scan-stack { top:0; height:clamp(115px,24vw,160px); width:22%; }
-  .scan-top { top:5%; }
-  .scan-main { top:23%; }
-  .scan-bottom { top:66%; }
-  .scan-field::before { opacity:.45; }
-  .scan-source .scan-bottom { left:6%; }
-  .scan-target .scan-bottom { right:6%; }
-  .scan-main { box-shadow:var(--offset) 4px 0 -1px var(--plate),var(--offset) 4px var(--edge); }
-  .publication-header .hero-body { padding:36px 0 26px; }
+  .publication-header .hero-body { padding:36px 0 35px; }
   .project-heading { margin-bottom:22px; }
   .project-name { font-size:clamp(42px,11vw,54px); }
   .title-question { font-size:clamp(32px,9.4vw,42px); margin-bottom:15px; }
@@ -501,63 +441,12 @@ section[id],article[id]{scroll-margin-top:100px}
   .publication-affiliations { gap:5px; }
   .title-main { font-size:clamp(17px,5vw,22px); }
   .title-sub { max-width:19em; }
-  .scan-stack { top:0; height:106px; width:min(24%,96px); }
 }
 @media(max-width:360px){
   .site-nav .wordmark { font-size:17px; gap:5px; }
   .research-dropdown summary { padding-inline:8px; gap:4px; }
 }
-/* Stagger each sweep so the film and the surrounding dial move independently. */
-@media screen and (prefers-reduced-motion:no-preference) {
-  .flow-strand {
-    --travel:10s; --delay:-2.4s;
-    transform-origin:0 0; animation:flow-swell 5s ease-in-out infinite alternate;
-  }
-  .flow-return { --travel:12s; --delay:-5.25s; animation-delay:-3s; }
-  .flow-pulse,.flow-halo,.flow-spark {
-    opacity:.96; stroke-width:var(--spark-width); stroke-dasharray:.1 499.9;
-    animation:flow-travel var(--travel) linear var(--delay) infinite;
-  }
-  .flow-halo { stroke-width:calc(2.75 * var(--spark-width)); opacity:.18; }
-  .flow-pulse { --tail:34px; opacity:.68; stroke-width:var(--pulse-width); stroke-dasharray:34 466; }
-  @keyframes flow-travel {
-    from { stroke-dashoffset:var(--tail,0px); }
-    to { stroke-dashoffset:calc(var(--tail,0px) - 1000px); }
-  }
-  @keyframes flow-swell { to { transform:scaleY(.76); } }
-  .scan-stack::after {
-    content:""; position:absolute; z-index:-1; pointer-events:none;
-    width:99%; aspect-ratio:1; left:50%; top:44%; translate:-50% -50%;
-    background:conic-gradient(transparent 16deg,currentColor 62deg,transparent 63deg 184deg,
-      currentColor 218deg,transparent 219deg 260deg,currentColor 274deg,transparent 275deg);
-    mask-image:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px),#000 calc(100% - 1px),transparent);
-    opacity:.62; animation:scan-orbit 23s linear infinite;
-  }
-  .scan-target::after { animation-direction:reverse; animation-duration:28s; }
-  .scan { animation:scan-drift 8s ease-in-out var(--phase) infinite; }
-  .scan-top { animation-duration:10s; animation-direction:reverse; }
-  .scan-bottom { animation-duration:9s; animation-delay:calc(var(--phase) - 4s); }
-  .scan-main { overflow:hidden; }
-  .scan-main::after {
-    display:block; inset:0 2% auto; width:auto; height:25%;
-    background:linear-gradient(transparent, color-mix(in srgb,var(--beam) 45%,transparent) 93%,white);
-    border-bottom:1px solid white;
-    box-shadow:0 2px 9px var(--beam);
-    mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent);
-    animation:scan-sweep 6s linear var(--phase) infinite;
-  }
-}
-@keyframes scan-orbit { to { transform:rotate(1turn); } }
-@keyframes scan-drift {
-  0%,100% { translate:0 3%; }
-  50% { translate:0 -3%; }
-}
-@keyframes scan-sweep {
-  0% { transform:translateY(-100%); opacity:0; }
-  12%,60% { opacity:1; }
-  74%,100% { transform:translateY(310%); opacity:0; }
-}
-@media print { .scan-field { display:none; } }
+
 .explore-emoji{display:inline-block;margin-right:7px;font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif;font-size:1em;line-height:1;vertical-align:-.03em}
 /* Keep the summary text at 90% of its preceding size at each breakpoint. */
 @media(max-width:1000px){.tldr p{font-size:19.8px}}
