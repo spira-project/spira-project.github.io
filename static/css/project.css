@@ -385,9 +385,8 @@ section[id],article[id]{scroll-margin-top:100px}
 .resource-panel svg { width:1.15em; height:1.15em; }
 .resource-panel .arxiv-mark { font-size:1.48em; }
 .tldr { background:linear-gradient(110deg,#f1fbf9,#f6f9ff 48%,#f8f5ff) padding-box,linear-gradient(110deg,#b6e7da,#c2d6fc,#e0cef5) border-box; }
-.site-footer p+p { margin-top:5px; }
 .site-footer .visitor-count {
-  display:inline-flex; align-items:center; gap:9px; margin-top:17px; padding:7px 12px;
+  display:inline-flex; align-items:center; gap:9px; padding:7px 12px;
   background:var(--panel,#fff); border:1px solid var(--line); border-radius:999px;
   font:500 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;
   text-transform:uppercase; letter-spacing:.045em; white-space:nowrap;
